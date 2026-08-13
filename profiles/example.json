@@ -1,0 +1,23 @@
+{
+  "profile_name": "example-crochet-cat-warm",
+  "name": "毛线猫娘·暖光治愈",
+  "created": "2026-06-30",
+  "domain": "drawing",
+  "favorite": true,
+  "tags": ["crochet", "warm", "cozy", "healing"],
+  "taste_notes": "喜欢暖色调>冷色调、柔和光>硬光、治愈氛围>酷炫氛围",
+  "parameters": {
+    "style": "crochet_plushie",
+    "lighting": "soft_warm",
+    "composition": "half_body",
+    "color_tone": "warm_pastel",
+    "atmosphere": "cozy_healing",
+    "aspect_ratio": "4:3",
+    "target_tool": "midjourney"
+  },
+  "pitfalls": [
+    "毛线材质容易显得脏，需要控制roughness在0.6-0.8之间",
+    "暖光过强会让白色毛线偏黄，用色温4500K左右"
+  ],
+  "implementation_notes": "Midjourney v6 + --style raw，关键词crochet plushie + soft warm lighting"
+}

@@ -1,0 +1,10 @@
+{
+  "slug": "shen-shuo-z",
+  "version": "0.5.0",
+  "name": "神说要有光-zhl",
+  "description": "Prompt 翻译引擎 — 把大白话翻成专业Prompt",
+  "createdAt": 1751241600000,
+  "author": "Mr.Zhou",
+  "domain": "绘图,视频,网页,文案",
+  "evolved": "2026-07-01: 绘图风格库从11种扩展至176种(9大类)+子风格深化+摄影/材质/构图/光线全覆盖"
+}

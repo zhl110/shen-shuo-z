@@ -1,0 +1,10 @@
+# 运行时工作区（本地生成，不纳入版本库）
+.shen-shuo/
+sessions/
+output/
+reference-images/
+
+# 系统与编辑器
+.DS_Store
+Thumbs.db
+*.swp
