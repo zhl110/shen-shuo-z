@@ -272,6 +272,31 @@
 | 框架构图 | framing composition, natural frame (window/arch/branches), depth through foreground |
 | 留白构图 | negative space composition, generous empty area, breathing room, minimalist |
 | 广角 | wide-angle view, expansive scenery, exaggerated perspective, distorted edges |
+| 长焦/空间压缩 | telephoto lens, 85mm, compressed perspective, shallow depth of field, background separation |
+| 标准镜头 | 50mm standard lens, natural perspective, documentary framing, undistorted |
+| 移轴/微缩 | tilt-shift lens, miniature effect, selective focus, toy-like scale |
+
+> 镜头/角度是绘图必填槽位：`景别 + 视角 + 焦段 + 景深` 四项齐全才算具体；用户没说时按主体类型与画面用途补全并登记 `assumptions`。
+
+---
+
+## 情绪/氛围 → 专业词 + 落点
+
+> 情绪不得原样塞进 Prompt。按 `光 + 色 + 构图` 三项落点编译；用户只说「有氛围」时先用 `question-playbooks.md` 追问一个方向。
+
+| 用户说 | 专业修饰词（绘图） | 光 + 色 + 构图落点 |
+|--------|---------|---------|
+| 温暖治愈 | warm golden light, cozy atmosphere, soft glow, comforting colors | 3200K 柔光 + 暖橙低饱和 + 居中/框架构图 |
+| 紧张悬疑 | tense atmosphere, unsettling, ominous shadows, suspenseful mood | 低照度硬光 + 冷灰高对比 + 对角线/框架构图 |
+| 孤独疏离 | lonely atmosphere, isolated subject, melancholic tone | 蓝调时刻弱光 + 冷蓝低饱和 + 大留白/远景 |
+| 活力动感 | energetic, vibrant colors, dynamic composition | 明亮硬光 + 高饱和撞色 + 对角线/低角度 |
+| 浪漫唯美 | romantic, soft bokeh, golden hour glow, dreamy atmosphere | 黄金时刻逆光 + 暖粉柔焦 + 居中/浅景深 |
+| 安静治愈 | quiet, serene, gentle, contemplative | 漫射柔光 + 低饱和米白 + 留白/对称构图 |
+| 科幻宏大 | epic sci-fi, vast scale, futuristic, grandiose | 体积光/逆光 + 青蓝霓虹 + 超广角/仰视 |
+| 恐怖惊悚 | horror atmosphere, eerie, dark vignette, unsettling | 底光/单侧硬光 + 近黑低饱和 + 封闭框架构图 |
+| 怀旧复古 | nostalgic, vintage, film grain, faded memory | 钨丝暖光 + 褪色低饱和 + 中景/框架构图 |
+
+---
 
 ## 材质纹理 → 专业修饰词
 

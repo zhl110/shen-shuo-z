@@ -1,0 +1,182 @@
+# 海报 / 平面设计域映射
+
+> 命中场景：用户说海报、招贴、poster、主视觉、KV、宣传图、活动图、banner、封面设计、平面设计、展板、易拉宝等。
+> 本文件在 `CLARIFY` / `COMPOSE` / `NEGATIVE` / `VERIFY` 按需加载。命中本域时绘图通用规则仍生效，但槽位顺序以本文件为准。
+
+---
+
+## 1. 域判定与权重
+
+- 海报是绘图域的子类，但不是「普通图 + 海报风格词」：它有明确的信息传达目标，版式本身是内容。
+- 命中本域后权重顺序改为：**主视觉与产品呈现 → 标题文案 → 信息层级 → 版式构图 → 字体气质 → 色彩 → 画幅与投放用途 → 光影 → 镜头/角度 → 情绪 → 背景**。
+- 镜头/角度仍必填，但排在版式之后；不得用「电影感镜头」覆盖排版逻辑。
+- 海报的「高级感」来自版式秩序、字体气质、信息层级与留白，不是靠光影和画质词堆砌。
+- 若用户只要一张好看的图、没有信息传达目标，不按本域处理。
+
+---
+
+## 2. 必填槽位与专业词表（7 项）
+
+### 2.1 主视觉与产品呈现
+
+- **定义**：画面核心主体是什么，产品（若有）以什么形态出现。
+- **判据**：须明确到「主体 + 呈现方式」，只写「产品」不算可编译。
+- **呈现方式枚举**：正面透明底实物图 / 场景中的产品 / 产品局部特写 / 手持使用图 / 无产品（纯概念主视觉）。
+- **为什么必须问**：同一产品用实物图还是场景图，版式和留白完全不同；上一版用什么不能作为本版依据。
+- **追问**：「这次产品怎么出现？正面透明底实物图 / 放在场景里 / 局部特写 / 不出现产品做纯概念主视觉？」
+- **专业词**：`product hero shot`, `front-facing product photo`, `isolated product on transparent background`, `clean cutout`, `product in context`, `lifestyle product shot`, `macro product detail`, `floating product`, `three-quarter product view`, `product on pedestal`, `handheld product shot`, `exploded product view`, `product silhouette`, `conceptual key visual (KV)`
+
+### 2.2 标题文案
+
+- **定义**：主标题、副标题、口号的**逐字内容**。
+- **判据**：用户没给文字时不得编造；「标题写点吸引人的」不算可编译。
+- **分支**：
+  - 用户给了文字 → 原样进入明细；Prompt 中写清预留区域的位置、对齐与大小层级，是否让模型直接生成文字按 2.2.1 判定。
+  - 用户没给 → 追问；用户坚持不提供 → 登记 `assumptions`「文字层留白，由后期排版」，Prompt 中写 `clear empty space reserved for headline`，禁止模型自造文字。
+- **2.2.1 文字生成能力**：MJ / SD / FLUX / 可灵 / 即梦生成的文字经常乱码；默认把文字当**预留区域**处理，不强行让模型拼字。只有用户明确要求且平台确认支持时才尝试生成，并在反向词加 `illegible text, misspelled words, garbled letters`。
+- **追问**：「标题用哪几个字？主标题、副标题分别是什么？如果还没定，我按留白排版处理，文字你后期加。」
+- **专业词**：`reserved headline space`, `clear typography zone`, `headline hierarchy`, `text-safe area`, `headline alignment`, `type scale contrast`
+- **构件清单**：正文、CTA、时间地点、logo、二维码、版权行等见 §2.9。
+
+### 2.3 信息层级
+
+- **定义**：主标题 / 副标题 / 产品 / 辅助信息（日期、地点、logo、二维码）的视觉优先级。
+- **判据**：须给出顺序并指明第一视觉焦点，如「主标题 > 产品 > 日期地点 > logo，第一眼看到产品」。
+- **追问**：「第一眼要看到什么？产品 / 主标题 / 人物脸？第二层放什么？」
+- **专业词**：`clear visual hierarchy`, `primary / secondary / tertiary information tiers`, `dominant headline`, `secondary supporting text`, `single focal point`, `subordinated supporting elements`, `reading order`, `contrast-driven emphasis`, `hierarchical scaling`, `controlled information density`, `visual entry point`
+
+### 2.4 版式构图
+
+- **定义**：对齐方式 + 留白比例 + 视觉动线，三者齐全。
+- **对齐枚举**：居中对称 / 左对齐网格 / 右对齐 / 对角线动线 / 杂志式非对称 / 上下分区。
+- **留白枚举**：紧凑（<20%）/ 平衡（20–40%）/ 大量留白（>40%）。
+- **追问**：「版式走居中对称、左对齐网格，还是杂志式非对称？留白要多（>40%）还是平衡（20–40%）？视觉动线从上到下还是对角？」
+- **专业词**：`baseline grid`, `modular grid`, `column grid`, `golden ratio grid`, `centered symmetry`, `left-aligned grid`, `editorial asymmetric layout`, `Gutenberg / Z-pattern flow`, `F-pattern reading flow`, `diagonal visual flow`, `Gestalt proximity`, `figure-ground relationship`, `macro negative space`, `generous negative space`, `balanced whitespace`, `tight composition`, `rule of thirds`, `asymmetrical balance`
+- **流派补充**：选定设计流派后，从 §2.8 取对应的网格与动线词，不要只写流派名。
+
+### 2.5 字体气质
+
+- **定义**：标题字风格类别 + 字重 + 字距 + 字号层级。
+- **判据**：至少给出风格类别；字重、字距、字号层级未指定时按场景标配补全并登记 `assumptions`。
+- **枚举**：无衬线现代 / 衬线典雅 / 粗黑力量 / 手写温度 / 展示装饰体 / 等宽科技 / 板衬线 / 哥特体。
+- **专业词**：`geometric sans-serif`, `grotesque sans-serif`, `elegant serif`, `slab serif`, `heavy condensed sans`, `handwritten script`, `decorative display type`, `monospace typeface`, `blackletter`, `font weight hierarchy`, `type scale / font size contrast`, `tight letter spacing (tracking)`, `generous line height (leading)`, `deliberate font pairing`
+- **注意**：Prompt 里写的是气质，不是字体文件；用户有品牌字体时必须提供名称并原样保留。
+
+### 2.6 色彩
+
+- **定义**：主色 + 辅色 + 强调色，以及对比度策略。
+- **判据**：三色齐全；品牌色必须由用户给出，不得推断。
+- **专业词**：`limited color palette`, `monochromatic palette`, `analogous color scheme`, `complementary palette`, `split-complementary palette`, `triadic palette`, `high-contrast duotone`, `monochrome with single accent color`, `muted pastel tones`, `bold primary colors`, `high-key palette`, `low-key palette`, `brand color (user-provided)`
+- **印刷例外**：投放媒介为印刷时，CMYK 相关取值只进明细，不进生图 Prompt（见 §2.10）。
+
+### 2.7 画幅与投放用途
+
+- **定义**：输出比例 + 投放媒介；媒介决定安全边距与分辨率。
+- **媒介枚举**：屏幕（社媒 9:16 / 1:1 / 4:5，网页 16:9）/ 印刷（A3、A4、50×70cm 海报、80×200cm 易拉宝）/ 户外大牌。
+- **追问**：「这张图用在哪？手机社媒 / 网页 / 印刷海报 / 户外展板？按什么比例？」
+- **专业词**：`vertical poster format`, `3:4 social poster`, `4:5 feed post`, `9:16 story format`, `1:1 social square`, `16:9 web banner`, `A4 / A3 portrait`, `A2 portrait`, `50×70cm poster`, `70×100cm print poster`, `80×200cm roll-up banner`, `billboard format`, `safe margin for print`, `bleed area`
+
+---
+
+### 2.8 海报设计流派表
+
+流派是「高级感」最直接的抓手，但**只写流派名等于没写**：必须同时落至少一条版式特征和一条字体或色彩特征，否则按具体性闸门退回补全。
+
+| 流派 | 版式特征 | 字体特征 | 色彩特征 | 英文触发词 | 适用 |
+|------|---------|---------|---------|-----------|------|
+| 瑞士国际主义 | 严格网格、不对称、左对齐、大留白 | 客观无衬线、字重克制 | 黑白 + 单一强调色、高对比 | `Swiss International typographic style`, `grid-based asymmetric layout`, `Helvetica-style sans-serif` | 品牌、展览、信息型海报 |
+| 包豪斯 | 几何块面构成、非对称平衡 | 几何无衬线、粗细对比 | 红黄蓝原色 + 黑白 | `Bauhaus poster`, `geometric primitives`, `primary color blocks` | 设计、教育、艺术活动 |
+| 构成主义 | 对角线动线、斜置文字、强动感 | 粗黑无衬线、大字号的倾斜排版 | 红黑为主、高对比 | `Russian Constructivist poster`, `diagonal composition`, `rotated bold typography` | 宣言、演出、政治/社会议题 |
+| 装饰艺术 | 对称、几何边框、放射状、阶梯形 | 细长装饰体、几何描边 | 黑金、宝石色、金属光泽 | `Art Deco poster`, `symmetrical geometric ornament`, `sunburst motif`, `metallic gold linework` | 婚礼、晚宴、奢华品牌 |
+| 波普艺术 | 大胆重复、漫画式、半调网点 | 粗圆体、拟声词化标题 | 高饱和撞色、平涂 | `Pop Art poster`, `halftone dots`, `bold flat colors`, `comic-style lettering` | 快消、潮牌、年轻活动 |
+| 极简主义 | 元素极少、大留白、单一焦点 | 简洁无衬线、宽松字距 | 单色 / 近单色 + 一处强调 | `minimalist poster`, `extreme negative space`, `monochrome palette with single accent` | 高端品牌、画廊、概念展 |
+| 孟菲斯 | 几何拼贴、波浪线、棋盘格、 playful | 夸张混搭、多字体并置 | 粉彩撞色、图案化 | `Memphis design poster`, `playful geometric shapes`, `pastel color blocks`, `checkerboard pattern` | 创意市集、儿童、音乐节 |
+| 国潮 / 中国风 | 传统纹样 + 现代网格、竖排、印章 | 书法 / 宋体与现代黑体结合 | 中国红、墨黑、金、青绿 | `Guochao poster`, `Chinese traditional motifs`, `seal stamp accent`, `vertical typography`, `vermilion and ink palette` | 节庆、文旅、国货品牌 |
+| 复古未来 / 蒸汽波 | 透视网格、故障、拼贴 | 宽体、渐变字、假名混排 | 粉紫青、霓虹渐变 | `vaporwave poster`, `retro perspective grid`, `neon gradient` | 音乐、夜生活、潮流展 |
+| 新粗野主义 | 粗边框、直接、原始、高对比 | 粗体 / 等宽、超大字号 | 黑白 + 单一亮色 | `neo-brutalist poster`, `thick borders`, `raw high contrast`, `oversized monospace type` | 独立品牌、街头、宣言式活动 |
+| 侘寂 / 日式极简 | 不对称、自然留白、低密度 | 细体、竖排、弱对比 | 大地色、墨色、纸白 | `wabi-sabi poster`, `soft negative space`, `earth tone palette`, `subtle vertical typography` | 茶道、书店、生活方式 |
+
+- 用户点名流派 → 原样保留流派名并按本表补全特征；用户说「高级一点」但没点名 → 给 2–3 个候选流派让用户选，不静默替用户定流派。
+- 用户点名的流派与版式/字体/色彩要求冲突时，以用户显式要求为准，流派退为背景参考并登记 `assumptions`。
+
+---
+
+### 2.9 信息构件清单
+
+信息层级槽位须明确「有哪些构件、各自放在哪、第几层」。用户没提到的构件不主动添加；用户要了但没给内容的，按 §2.2 处理（不编造文字）。
+
+| 构件 | 英文词 | 常见排版位置 | 默认层级 |
+|------|--------|-------------|---------|
+| 主标题 | `headline`, `main title` | 视觉焦点区，上 1/3 或中心 | 一级 |
+| 副标题 | `subhead`, `subtitle` | 紧贴主标题下方 | 二级 |
+| 口号 / 标签语 | `tagline`, `slogan` | 主标题下或画面底部 | 二级 / 三级 |
+| 正文 | `body copy` | 中部栏内或下方信息区 | 三级 |
+| 行动号召 | `call-to-action (CTA)` | 底部或右下角，需醒目 | 三级但高对比 |
+| 时间地点 | `date & venue`, `event details` | 底部信息栏 | 三级 |
+| 品牌标识 | `logo`, `wordmark` | 顶部或角落固定位 | 品牌位，不参与层级排序 |
+| 二维码 | `QR code` | 右下角留白区，四周留静区 | 功能位 |
+| 版权 / 法律声明行 | `copyright line`, `legal line` | 最底部小字 | 四级 |
+
+- logo 与二维码属于**固定位构件**，位置由用户或品牌规范决定，不得为了版式美观挪动；用户没给位置时追问。
+- 用户明确「不要文字 / 纯画面」时，整表构件记为显式排除项，直接进入反向词。
+
+---
+
+### 2.10 制作输出参数：进 Prompt 与只进明细
+
+海报同时存在「生图 Prompt」与「后期制作参数」两层。混淆会让 Prompt 塞满模型无法执行的数值词，或漏掉真正影响观感的材质词。
+
+| 参数 | 取值参考 | 进生图 Prompt？ | 说明 |
+|------|---------|----------------|------|
+| 分辨率 / DPI | 屏幕 72 / 144 PPI，印刷 300 DPI | **否**，只进明细 | 制作参数，模型不执行；交付时写明 |
+| 出血 bleed | 通常 3mm | **否**；需要预览留边时写 `bleed area` | 精确数值只进明细 |
+| 安全边距 safe margin | 关键内容距裁切边 ≥5mm | 可写 `safe margin for print` | 只写概念，不写毫米数 |
+| 色彩模式 | 屏幕 RGB，印刷 CMYK | **否**；质感可写 `CMYK print look` | 精确模式只进明细 |
+| 纸张 / 承印材质 | 铜版纸、哑粉纸、艺术纸、牛皮纸 | **是** | 写材质质感词：`matte coated paper texture`, `uncoated paper grain` |
+| 烫金 / 压印 | 烫金、烫银、凹凸压印 | **是**，仅用户要求时 | `gold foil stamping`, `embossed detail`；模型表现不稳，须标注需后期确认 |
+| 表面光泽 | 亮光 / 哑光 / 丝光 | **是** | `glossy finish`, `matte finish`, `satin finish` |
+| 印刷网点 | 半调、网屏 | **是** | `halftone texture`, `screen-print grain` |
+
+- 判断原则：**能被画面看见的（材质、光泽、网点、烫金外观）进 Prompt；只存在于制作流程的数值（DPI、出血、CMYK 模式）进明细**。
+- 印刷类投放（易拉宝、展板、海报）必须在明细里补齐 DPI / 出血 / 安全边距 / 色彩模式四项；屏幕投放只补分辨率与比例。
+- 烫金、压印等后工艺在生图模型中表现不稳定：即使用户要求，也要在明细标注「观感示意，最终以打样为准」，不得承诺精确还原。
+
+---
+
+## 3. 海报专属反向崩点
+
+生成反向词时，除通用四来源外，优先检查下列海报专属崩点；仍须遵守「只能取反正向已有元素」与「不得排除用户明确要的元素」：
+
+| 类别 | 反向项 |
+|------|--------|
+| 文字 | `illegible text`, `misspelled words`, `garbled letters`, `random characters`, `overlapping letters` |
+| 无文字需求时 | `text`, `letters`, `typography`, `watermark text` |
+| 产品 | `distorted product shape`, `wrong product color`, `extra product units`, `deformed logo` |
+| 版式 | `cluttered layout`, `overlapping elements`, `no clear focal point`, `uneven spacing`, `cropped headline` |
+| 色彩 | `muddy colors`, `low contrast`, `oversaturated neon` |
+| 层级 | `competing focal points`, `unreadable hierarchy` |
+
+- 用户明确要文字时，文字类反向项只取「 illegible / misspelled / garbled 」这类质量缺陷，不得直接排除 `text`。
+- 用户明确不要文字时，文字类反向项才整组进入。
+
+---
+
+## 4. 输出明细字段
+
+命中海报域时，中文参数明细字段枚举替换为：
+
+**主视觉与产品呈现 / 标题文案 / 信息层级 / 版式构图 / 字体气质 / 色彩 / 画幅与投放用途 / 光影 / 镜头角度 / 情绪 / 背景 / 排除项**
+
+通用绘图字段中的「构图」细化为「版式构图」，并新增前六项；不得留空写成「有设计感」。
+
+- 命中设计流派时，在「字体气质」后加一行「设计流派」，写明流派名 + 从 §2.8 取用的版式/字体/色彩特征。
+- 印刷投放时，在明细末尾加「制作参数」一行，列 DPI / 出血 / 安全边距 / 色彩模式；屏幕投放只列分辨率与比例。
+
+---
+
+## 5. 与通用规则的关系
+
+- 镜头/角度、光影、情绪的通用规则继续适用，镜头/角度仍必填。
+- 用户明确说「不要文字 / 纯画面」时，标题文案槽位记为显式排除项，直接进入反向词，不再追问文字内容。
+- 用户说「跟上次海报一样但换 XX」时，仍须走继承确认：给 1–2 个候选让用户点名，不得自动沿用上一版的风格与实物图。
+- 流派、信息构件、制作参数三张表都是**按需取用**，不是逐项追问清单；只问缺失且影响成稿的槽位，已填的不重复问。

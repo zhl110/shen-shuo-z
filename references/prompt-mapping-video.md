@@ -40,7 +40,7 @@
 | 9:16 | vertical video, portrait mode, 9:16 aspect ratio | TikTok/Reels/竖屏短视频 |
 | 1:1 | square format, 1:1 aspect ratio, Instagram feed | Instagram/社交媒体 |
 | 2.39:1 | anamorphic widescreen, cinematic 2.39:1, letterboxed | 电影感/宽银幕 |
-| 4:3 | standard TV, 4:4 aspect ratio, Academy ratio | 复古/纪录片 |
+| 4:3 | standard TV, 4:3 aspect ratio, Academy ratio | 复古/纪录片 |
 | 21:9 | ultra-wide, ultrawide cinematic, 21:9 ratio | 史诗感/沉浸式 |
 | 4:5 | vertical crop, 4:5 ratio, optimized for social feed | Instagram竖版 |
 

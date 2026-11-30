@@ -1,0 +1,391 @@
+# 输出格式 — 平台 Prompt 模板
+
+> 在 `COMPOSE` / `NEGATIVE` / `DELIVER` 状态加载。默认只输出一个平台；用户明确要求才做多平台对比。
+> 通用结构：**正向平台 Prompt → 自动生成的反向提示词 → 中文参数明细 → 下一步动作**。正向 Prompt 分段，中英文分开。
+> 反向提示词是每轮定稿的标配交付物，不是可选项；平台不支持负向字段时给「排除项 + 正向等价改写」。
+> 绘图域中文明细必须含「镜头角度」与「情绪」两项；镜头角度＝景别+视角+焦段+景深，情绪＝光+色+构图的组合，不得空着或写「有氛围」。
+> **交付止于 Prompt**：以下模板输出完即停止，不生成成品。文末「下一步」只是给用户的选择提示，由用户决定并执行；Agent 不得把其中「生成」当作默认动作，也不得在用户未明确说「生成/出图/照这个做」时调用任何生成工具。
+
+---
+
+## 1. Midjourney
+
+```
+────────────────────────
+🪄 神说 · Midjourney Prompt
+────────────────────────
+
+【主体描述 - 英文】
+A young woman sitting by a window, gazing at the camera...
+
+【镜头与角度 - 英文】
+Eye-level medium shot, 85mm telephoto lens, shallow depth of field, clean background separation...
+
+【光影氛围 - 英文】
+Soft diffused natural light through a sheer curtain, warm 3200K tone...
+
+【背景环境 - 英文】
+Minimal bedroom, beige walls, small polaroid photos on a string...
+
+【风格参数 - 英文】
+Realistic photography, cinematic color grading, subtle film grain...
+
+【情绪落点 - 英文】
+Warm diffused light, low-saturation amber palette, calm negative-space composition, quiet comforting mood...
+
+【MJ参数】
+--ar 9:16 --s 200 --q 1
+
+🚫 反向提示词（自动生成 · MJ 可直接粘贴）
+--no blurry, watermark, text, extra fingers, deformed hands, cartoon
+
+────────────────────────
+
+📝 参数明细（中文）：
+  镜头角度: 平视半身，85mm 中长焦，浅景深
+  构图: 三分法，主体偏右
+  主体: 年轻女性，凝视镜头，自然表情
+  光影: 柔和窗光，3200K，右侧来光
+  背景: 米白卧室，极简装饰
+  色彩: 暖调低饱和
+  画幅: 9:16 竖版
+  情绪: 安静治愈（3200K 柔光 + 暖橙低饱和 + 留白构图）
+  排除项: 用户显式「不要文字/水印」；风格相反项 cartoon；通用缺陷 blurry/畸形手
+
+下一步？（由你决定，我在这等你） → ① 微调参数  ② 就按这个生成  ③ 存档偏好  ④ 重新开始
+```
+
+> `--v` 等版本号使用前按当前平台核对，不能确认就省略；`--no` 控制在 5–8 项，不堆砌。
+
+---
+
+## 2. 可灵（Kling）
+
+```
+────────────────────────
+🪄 神说 · 可灵(Kling) Prompt
+────────────────────────
+
+【主体描述 - 中文】
+年轻女性坐在窗边，凝视镜头，自然表情，米白色针织衫
+
+【光影氛围 - 中文】
+柔和窗光从右侧照入，3200K 暖调，人物明亮，环境柔和
+
+【背景环境 - 中文】
+极简卧室，米白墙面，墙上挂着一小串宝丽来照片
+
+【风格参数】
+写实摄影风格，电影级调色，轻微胶片颗粒
+
+【可灵参数】
+- 画面比例: 9:16（竖版）
+- 生成模式: 精美 / 快速 / 极致（按当前平台实际选项确认）
+- 画面数量: 1 / 2 / 4
+- 参考强度: 无 / 低 / 中 / 高
+
+🚫 反向提示词（自动生成 · 本平台无负向字段，不可直接粘贴）
+排除项：模糊，变形，多余手指，水印，文字，卡通感
+正向等价改写：画面清晰、人物结构自然、五指完整、无额外文字元素（追加到主体描述末尾）
+
+📝 参数明细：
+  镜头角度: 平视半身，85mm 中长焦，浅景深
+  构图: 三分法，主体偏右
+  光影: 柔和窗光，3200K
+  色彩: 暖调低饱和
+  情绪: 安静治愈（3200K 柔光 + 暖橙低饱和 + 留白构图）
+  排除项: 用户显式「不要文字」；风格相反项卡通；通用缺陷模糊/畸形手
+
+💡 视频模式追加：
+- 运镜: 固定 / 推近 / 拉远 / 平移 / 环绕
+- 时长: 按当前平台实际选项确认
+- 描述: 在主体描述后追加「运镜：缓慢推近，聚焦人物面部」
+- 视频反向项: 镜头抖动、跳帧、人物数量突变（同样改写为「运镜平稳、动作连贯、人物数量一致」）
+
+下一步？（由你决定，我在这等你） → ① 微调  ② 就按这个生成  ③ 存档  ④ 重来
+```
+
+---
+
+## 3. 即梦（Dreamina）
+
+```
+────────────────────────
+🪄 神说 · 即梦(Dreamina) Prompt
+────────────────────────
+
+【场景描述 - 中文自然语言】
+一位年轻女性坐在窗边，凝视镜头，米白色针织衫。柔和的窗光从右侧照入，暖色调，极简卧室背景，米白墙面挂着一小串宝丽来照片。
+
+【风格选择】
+- 风格类型: 写实摄影 / 动漫插画 / 3D 渲染 / 国风水墨 / 油画
+- 风格强度: 低 / 中 / 高
+
+【画面设置】
+- 画面比例: 9:16 / 16:9 / 1:1 / 3:4
+- 生成数量: 1 / 2 / 4
+- 画质: 按当前平台实际选项确认
+
+【参考图（可选）】
+- 是否上传: 是 / 否
+- 参考强度: 低（构图）/ 中（构图+色彩）/ 高（高度还原）
+
+🚫 反向提示词（自动生成 · 本平台无负向字段，不可直接粘贴）
+排除项：模糊，变形，多余手指，水印，文字，卡通感
+正向等价改写：细节清晰、人物结构自然、五指完整、无额外文字元素
+
+📝 参数明细：
+  镜头角度: 平视半身，85mm 中长焦，浅景深
+  构图: 三分法，主体偏右
+  光影: 柔和窗光，暖调
+  色彩: 低饱和暖色
+  情绪: 安静治愈（3200K 柔光 + 暖橙低饱和 + 留白构图）
+  排除项: 用户显式「不要文字」；风格相反项卡通；通用缺陷模糊/畸形手
+
+下一步？（由你决定，我在这等你） → ① 微调  ② 就按这个生成  ③ 存档  ④ 重来
+```
+
+---
+
+## 4. DALL·E 3
+
+```
+────────────────────────
+🪄 神说 · DALL·E 3 Prompt
+────────────────────────
+
+【场景描述】
+A young woman sitting by a window in a minimal bedroom, looking at the camera with a calm expression.
+
+【光线与氛围】
+Soft natural light from the right through a sheer curtain, warm 3200K tone, gentle shadows.
+
+【细节补充】
+Cream knit sweater, beige walls, a small string of polaroid photos, clean uncluttered composition.
+
+【风格要求】
+Realistic photography style, cinematic color grading, vertical composition, sharp focus.
+
+🚫 反向提示词（自动生成 · DALL·E 3 无负向字段，不可直接粘贴）
+排除项：blurry, deformed hands, watermark, text, cartoon
+正向等价改写（写入描述）：sharp focus, natural hand anatomy, no text or watermark, realistic photography
+
+────────────────────────
+
+📝 参数明细（中文）：
+  镜头角度: 平视半身，85mm 中长焦，浅景深
+  构图: 三分法，主体偏右
+  光影: 柔和窗光，暖调
+  背景: 极简卧室
+  情绪: 安静治愈（3200K 柔光 + 暖橙低饱和 + 留白构图）
+  排除项: 通用缺陷 blurry/畸形手；风格相反项 cartoon
+
+下一步？（由你决定，我在这等你） → ① 微调  ② 就按这个生成  ③ 存档  ④ 重来
+```
+
+> DALL·E 3 不用负面词字段；排除项必须写成正向描述，不得只给一串负向词。
+
+---
+
+## 5. Stable Diffusion
+
+```
+────────────────────────
+🪄 神说 · Stable Diffusion Prompt
+────────────────────────
+
+【正向提示词 - Positive】
+(masterpiece, best quality:1.2), half-body portrait, eye-level, 85mm telephoto, shallow depth of field, young woman by window, calm expression, cream knit sweater, soft window light, warm 3200K, minimal bedroom, beige wall, polaroid string, cinematic grading, warm low-saturation palette, quiet comforting mood, sharp focus
+
+🚫 反向提示词（自动生成 · 可直接粘贴到 Negative 字段）
+(worst quality, low quality:1.4), blurry, deformed hands, extra fingers, watermark, text, cropped, cartoon, anime
+
+【推荐参数】
+Steps: 30, CFG scale: 7, Sampler: DPM++ 2M Karras, Size: 768x1344
+
+────────────────────────
+
+📝 参数明细（中文）：
+  镜头角度: 平视半身，85mm 中长焦，浅景深
+  构图: 三分法，主体偏右
+  光影: 柔和窗光，暖调
+  情绪: 安静治愈（3200K 柔光 + 暖橙低饱和 + 留白构图）
+  排除项: 通用缺陷 worst quality/畸形手/裁切；风格相反项 cartoon/anime
+
+下一步？（由你决定，我在这等你） → ① 微调  ② 就按这个生成  ③ 存档  ④ 重来
+```
+
+---
+
+## 5.1 海报 / 平面设计（命中海报域时替代通用绘图模板）
+
+```
+────────────────────────
+🪄 神说 · 海报 Prompt（平台按用户指定）
+────────────────────────
+
+【主视觉与产品呈现】
+Front-facing product hero shot, isolated on clean background...（正面实物图 / 场景图 / 局部特写，按用户指定）
+
+【标题文案 · 预留区域】
+Clear empty space reserved in the upper third for headline, left-aligned, no generated text...
+（用户给了文字则逐字列出并写清位置/对齐/层级；没给就写留白，文字后期排版）
+
+【信息层级】
+Product as single focal point, headline as secondary layer, date and logo as supporting elements...
+
+【版式构图】
+Left-aligned grid, editorial asymmetric layout, generous negative space >40%, top-to-bottom visual flow...
+
+【字体气质】
+Geometric sans-serif, bold weight, tight letter spacing（气质词，不指定字体文件）
+
+【色彩】
+Limited palette: deep navy primary, warm ivory secondary, single amber accent, high contrast...
+
+【画幅与投放用途】
+Vertical 3:4 social poster, safe margin for text overlay（按社媒/网页/印刷/户外切换）
+
+【光影 / 镜头 / 情绪】
+柔和侧光，3200K；平视产品特写，50mm，浅景深；安静高级（冷色对比 + 大留白 + 单一焦点）
+
+【MJ参数】
+--ar 3:4 --s 200 --q 1
+
+🚫 反向提示词（自动生成 · 按平台形态）
+--no illegible text, misspelled words, distorted product shape, deformed logo, cluttered layout, overlapping elements, no clear focal point, low contrast
+（用户没要文字时才加 text, letters, typography；用户要文字时只排质量缺陷，不排 text）
+
+────────────────────────
+
+📝 参数明细（中文）：
+  主视觉与产品呈现: 正面透明底实物图，产品居中
+  标题文案: 未定，上三分之一预留留白，后期排版
+  信息层级: 产品为第一焦点 > 标题 > 日期/logo
+  版式构图: 左对齐网格，大量留白 >40%，自上而下动线
+  字体气质: 无衬线现代，粗字重，紧字距
+  色彩: 深蓝主色 + 暖白辅色 + 琥珀强调色，高对比
+  画幅与投放用途: 3:4 竖版，社媒投放，留文字安全边距
+  光影: 柔和侧光 3200K
+  镜头角度: 平视产品特写，50mm，浅景深
+  情绪: 安静高级（冷色对比 + 大留白 + 单一焦点）
+  背景: 纯色渐变，无杂物
+  排除项: 文字乱码/产品变形/logo 变形（海报崩点）；用户未要文字
+
+自检结果：
+  1 冲突已清空 ✓ ｜ 2 用户值未覆盖 ✓ ｜ … ｜ 11 继承已确认 ✓ ｜ 12 海报槽位齐全 ✓
+  （逐条列出 1–12，未通过项写一句原因；不得只写「已通过自检」）
+
+下一步？（由你决定，我在这等你） → ① 微调版式/文案  ② 换平台  ③ 就按这个生成  ④ 存档
+```
+
+> 海报文字默认按预留区域处理；只有用户明确要求且平台确认可生成文字时才尝试直接生成。
+
+---
+
+## 6. 多平台对比（仅用户要求时）
+
+```
+────────────────────────
+🪄 神说 · 多平台版本对比
+────────────────────────
+
+【Midjourney 版本】
+正向: A young woman by a window... --ar 9:16 --s 200 --q 1
+反向: --no blurry, watermark, text, extra fingers（可直接粘贴）
+
+【Stable Diffusion 版本】
+正向: (masterpiece, best quality:1.2), ...
+反向: (worst quality:1.4), blurry, ...（可直接粘贴）
+推荐参数: Steps 30, CFG 7, DPM++ 2M Karras
+
+【DALL·E 3 版本】
+正向: A young woman sits by a window...
+反向: 排除 blurry/text/cartoon → 改写为 sharp focus, no text, realistic（不可直接粘贴）
+
+【平台差异说明】
+MJ: 关键词 + 参数后缀，负向用 --no，控制在 5–8 项
+SD: 正负向分离，可控性最高
+DALL·E: 自然语言，负向必须转成正向描述
+
+下一步？（由你决定，我在这等你） → ① 选一个平台深入  ② 微调  ③ 存档
+```
+
+---
+
+## 7. 批量/系列方案（仅用户要求时）
+
+```
+────────────────────────
+🪄 神说 · 批量生成方案（4 张变体）
+────────────────────────
+
+【基础 Prompt】
+固定主体与风格的基础描述
+
+【变体1: 正面特写】(+ 正面角度 + 特写构图)
+【变体2: 侧面半身】(+ 侧面角度 + 半身构图)
+【变体3: 俯视全身】(+ 俯视角度 + 全身构图)
+【变体4: 仰视局部】(+ 仰视角度 + 局部特写)
+
+【共用平台参数】
+--ar 9:16 --s 200 --q 1
+
+🚫 共用反向提示词（自动生成）
+--no blurry, watermark, text, extra fingers（按平台形态输出）
+变体专属反向项：变体1 排除侧脸/遮挡；变体3 排除裁切/脚部截断
+```
+
+参数化维度：多角度 / 多风格 / 多配色 / 同角色不同场景。固定项不重复写；任一变体正向变化都要同步更新其反向项。
+
+---
+
+## 8. 非绘图域的输出骨架
+
+**视频分镜（预览阶段）**：
+
+```
+【镜头1】时长 __s ｜ 景别 __ ｜ 运动 __ ｜ 画面内容 __
+【镜头2】...
+【节奏】舒缓 / 平稳 / 紧凑 / 爆裂
+【转场】硬切 / 溶解 / 匹配剪辑 / 故障
+【色彩基调】...
+【音效氛围】...
+
+🚫 反向约束（自动生成 · 视频无负向字段，改写为正向要求）
+排除：镜头抖动、跳帧、人物数量突变、画质模糊
+正向等价改写：运镜平稳、动作连贯、人物数量一致、画面清晰
+```
+
+**网页结构化描述**：
+
+```
+【整页框架】类型 / 布局 / 色调 / 字体 / 交互基调 / 技术引擎
+【区块清单】Hero → 关于 → 项目展示 → 联系
+【区块N】高度 / 背景 / 布局 / 内容 / 间距 / 进入动效
+【组件N】尺寸 / 形状 / 背景 / 边框 / 交互 / 排列
+【动效N】触发 / 实现方式 / 数值参数 / 特有参数
+
+🚫 反向约束清单（自动生成 · 非模型 Negative Prompt）
+禁用：动效堆砌、低对比正文、超长首屏、未授权第三方依赖、无焦点导航
+```
+
+**文案**：
+
+```
+────────────────────────
+神说 · [平台] 文案
+────────────────────────
+[标题/封面文案]
+────────────────────────
+[正文内容]
+────────────────────────
+
+📝 文案明细：
+  受众: ...   调性: ...   结构: ...   CTA: ...
+
+🚫 反向约束清单（自动生成 · 非模型 Negative Prompt）
+禁用：绝对化用语、未核实数据、竞品贬损、关键词堆砌、与调性冲突的网络梗
+
+下一步？（由你决定，我在这等你） → ① 微调段落  ② 换平台版本  ③ 存档  ④ 重来
+```

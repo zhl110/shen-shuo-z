@@ -1,0 +1,135 @@
+# 会话契约 — 状态、文件、写回时机
+
+> `session.json` 是会话唯一真相。对话内容与文件不一致时，以 `session.json` 为准重新对齐 `prompt.txt`。
+> 正向 Prompt 与反向提示词是同一轮的成对产物，必须同版写回。
+
+---
+
+## 1. 目录与命名
+
+```
+[工作目录]/.shen-shuo/
+├── sessions/
+│   └── YYYY-MM-DD_关键词/
+│       ├── session.json
+│       ├── prompt.txt
+│       ├── design.md
+│       ├── reference-images/
+│       └── output/
+│           └── variations/
+├── profiles/
+└── README.md
+```
+
+- 会话名：`YYYY-MM-DD_2-6字主题`。例：`2026-11-30_暖光猫娘`。
+- 主题从用户原话提取；用户没给主题时用领域名（drawing/video/web/copy）。
+- 若工作目录不可写，明确询问用户换目录；不要静默写到别处。
+
+---
+
+## 2. `session.json` Schema
+
+```json
+{
+  "session_id": "2026-11-30_暖光猫娘",
+  "domain": "drawing",
+  "mode": "guided",
+  "platform": "midjourney",
+  "status": "NEGATIVE",
+  "slots": {
+    "subject": {"value": "年轻女性，侧躺，凝视镜头", "source": "user", "confirmed": true},
+    "style": {"value": "写实摄影", "source": "user", "confirmed": true},
+    "camera": {"value": "平视半身，85mm 中长焦，浅景深", "source": "inferred", "confirmed": false},
+    "lighting": {"value": null, "source": null, "confirmed": false},
+    "mood": {"value": "安静治愈（3200K 柔光 + 暖橙低饱和 + 留白）", "source": "user", "confirmed": true},
+    "exclusions": {"value": ["文字", "水印"], "source": "user", "confirmed": true}
+  },
+  "open_questions": ["光从哪里来？"],
+  "conflicts": [],
+  "assumptions": ["画幅默认 9:16（用户未指定）"],
+  "negative_prompt": {
+    "text": "--no blurry, watermark, text, extra fingers, deformed hands, cartoon",
+    "platform_form": "suffix",
+    "pasteable": true,
+    "sources": ["user_explicit", "style_opposite", "attribute_inverse", "platform_defect"],
+    "positive_rewrite": null,
+    "consistent_with": 1,
+    "generated_at": "2026-11-30T15:05:00+08:00"
+  },
+  "tools": {"checked_at": null, "available": [], "unavailable": []},
+  "version": 1,
+  "created_at": "2026-11-30T14:52:15+08:00",
+  "updated_at": "2026-11-30T15:05:00+08:00"
+}
+```
+
+字段约束：
+
+| 字段 | 取值 | 说明 |
+|------|------|------|
+| `domain` | `drawing` / `video` / `web` / `copy` | 判不出时填 `unknown` 并追问一次 |
+| `mode` | `fast` / `guided` / `iterate` | 由入口策略判定 |
+| `platform` | 平台标识或 `unknown` | 用户没说时先问，不默认编造 |
+| `status` | 状态机 9 个状态之一 | 每次状态迁移必须写回；含 `NEGATIVE` |
+| `slots.*.source` | `user` / `inferred` / `default` / `archive` | `user` 值不可被补全覆盖；`archive` 表示经用户点名确认后从存档继承，须在中文明细标注来源 |
+| `slots.*.spec_class`（可选） | `constant` / `increment` / `exclusion` | 仅分段产物使用：整篇成立→`constant`，只作用某段→`increment`，不希望出现→`exclusion`；单段产物不填 |
+| `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions` |
+| `slots.mood` | 触发式；情绪词 + 光/色/构图落点 | 用户提到情绪词时必须具体化，不得原样塞进 Prompt |
+| `slots.exclusions` | 数组，显式排除项 | 用户「不要/别出现」原样登记，直接进反向词 |
+| `slots.*.confirmed` | true / false | 只有用户确认或「直接出」才置 true |
+| `conflicts` | 数组 | 非空时禁止进入 DELIVER |
+| `assumptions` | 数组 | 所有补全项必须登记，交付时可见；含反向词自动补全 |
+| `negative_prompt.text` | 字符串 | 本轮反向提示词正文，与 `prompt.txt` 的反向段逐字一致 |
+| `negative_prompt.platform_form` | `negative_field` / `suffix` / `unsupported` / `constraint_list` | 决定输出形态 |
+| `negative_prompt.pasteable` | true / false | 不可粘贴平台必须同时有 `positive_rewrite` |
+| `negative_prompt.sources` | 数组 | 四类来源标记，便于追溯 |
+| `negative_prompt.consistent_with` | 整数 | 对应的正向版本号；正向变更未重算视为未完成 |
+
+---
+
+## 3. 写回时机（强制）
+
+| 触发 | 立即动作 |
+|------|---------|
+| 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
+| 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
+| 用户说「不要 XX / 去掉 XX」 | 登记到 `slots.exclusions` → 写回 → 后续反向词必须包含该项 |
+| 用户说「改成 XX / 换 XX / 加个 XX」 | 只改目标 slot → 写回 → `design.md` 追加一行变更记录 |
+| **正向 Prompt 定稿（确认/停止词/迭代新稿）** | **自动生成反向词 → 写 `negative_prompt` → 追加到 `prompt.txt` → `design.md` 记来源 → `status: NEGATIVE`** |
+| 状态迁移（CAPTURE→CLARIFY→NEGATIVE→…） | 更新 `status` 与 `updated_at` 后写回 |
+| 冲突产生或消除 | 更新 `conflicts` 后写回 |
+| 用户要求存档 | 写 `profiles/<name>.json`，并回到 IDLE |
+| 写入失败 | 明确告知「未保存成功」，继续内存态，不假装已写 |
+
+---
+
+## 4. 文件职责
+
+| 文件 | 写什么 | 不写什么 |
+|------|--------|---------|
+| `prompt.txt` | 当前最新 Prompt：正向正文（平台格式）+ 反向段；不可粘贴平台附正向等价改写 | 中文讲解、教程、菜单 |
+| `design.md` | 参数明细、排除项来源、反向词生成依据、补全假设、变更记录、参考图来源 | 成品代码 |
+| `session.json` | 机器可读状态，含 `negative_prompt` 与版本对应 | 长篇自然语言 |
+| `profiles/*.json` | 跨会话偏好：`favorite` / `tags` / `taste_notes` / `pitfalls` / `implementation_notes` / `exclusion_preferences` | 完整会话日志 |
+
+---
+
+## 5. 恢复与迭代
+
+- 新会话开始：先扫 `.shen-shuo/profiles/` 中同 `domain` 且 `favorite: true` 的档案；有匹配时最多给 1–2 个候选并问「要用哪个？还是新建？」——**在用户点名之前，不把任何存档的风格、素材、实物图写入本轮 slots 或 Prompt**。
+- **继承必须显式确认**：用户点名某个存档后，才把该存档的槽位值载入；载入项标记 `source: archive` 并在中文明细标注来源。风格与素材分开确认：用户只点名风格时，素材（实物图、产品图、参考图）仍须本轮重新指定或单独确认，不得顺带沿用。
+- 用户说「跟上次一样但换 XX」：先给出匹配存档让用户确认是哪一个；确认后加载其 `negative_prompt`，只替换被点名槽位，其余原样保留；正向变化后重算反向词。
+- 用户说「回退」：从 `output/variations/` 或 `design.md` 变更记录恢复上一版，正反向成对恢复并写回三份文件；这属于用户明确点名，视为已确认。
+- 迭代只解冻目标槽位；其他槽位 `confirmed: true` 的保持冻结。
+- 用户长期偏好（如「永远不要水印」）在 `ARCHIVE` 时写入 `profiles/*.json.exclusion_preferences`，后续会话默认带入反向词——偏好类排除项属长期约定，不受「未点名不继承」限制；风格与素材不受此豁免。
+
+---
+
+## 6. 完成标准（DELIVER 的出口条件）
+
+1. `prompt.txt` 与对话中交付的正向 Prompt 及反向段逐字一致。
+2. `session.json` 中 `conflicts` 为空，`status` 为 `DELIVER` 或 `IDLE`。
+3. `negative_prompt.consistent_with` 等于当前正向版本；反向词已按平台形态输出。
+4. 所有 `assumptions` 与反向词来源在中文参数明细中可见。
+5. 用户已确认、明确喊停，或明确只要 Prompt 不要成品。
+6. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。
