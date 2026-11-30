@@ -45,6 +45,10 @@
     "exclusions": {"value": ["文字", "水印"], "source": "user", "confirmed": true}
   },
   "open_questions": ["光从哪里来？"],
+  "candidate_history": {
+    "style": ["赛博朋克", "蒸汽朋克", "赛博霓虹光"],
+    "版式构图": ["居中对称", "左对齐网格", "杂志式非对称"]
+  },
   "conflicts": [],
   "assumptions": ["画幅默认 9:16（用户未指定）"],
   "negative_prompt": {
@@ -77,6 +81,7 @@
 | `slots.mood` | 触发式；情绪词 + 光/色/构图落点 | 用户提到情绪词时必须具体化，不得原样塞进 Prompt |
 | `slots.exclusions` | 数组，显式排除项 | 用户「不要/别出现」原样登记，直接进反向词 |
 | `slots.*.confirmed` | true / false | 只有用户确认或「直接出」才置 true |
+| `candidate_history` | 对象，键为槽位名，值为已展示候选名数组 | 候选批次去重依据；换一批前先把当前批次写入并去重累积，下一批必须排除这些项；用户选中后停止向该槽位出候选 |
 | `conflicts` | 数组 | 非空时禁止进入 DELIVER |
 | `assumptions` | 数组 | 所有补全项必须登记，交付时可见；含反向词自动补全 |
 | `negative_prompt.text` | 字符串 | 本轮反向提示词正文，与 `prompt.txt` 的反向段逐字一致 |
@@ -93,6 +98,9 @@
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
+| 向用户给出一批候选 | 把这批候选名写入 `candidate_history[槽位名]`（去重）→ 写回 session.json |
+| 用户说「换一批 / 都不行 / 再来几组」 | 读 `candidate_history` → 排除已展示项取下一批 → 新批次写回 history；同一槽位满 3 批转开放式追问 |
+| 用户点名某个候选 | 写 `slots.<槽位>.value` 并置 `confirmed: true` → `design.md` 记「第 N 批选定」→ 写回；停止向该槽位出候选 |
 | 用户说「不要 XX / 去掉 XX」 | 登记到 `slots.exclusions` → 写回 → 后续反向词必须包含该项 |
 | 用户说「改成 XX / 换 XX / 加个 XX」 | 只改目标 slot → 写回 → `design.md` 追加一行变更记录 |
 | **正向 Prompt 定稿（确认/停止词/迭代新稿）** | **自动生成反向词 → 写 `negative_prompt` → 追加到 `prompt.txt` → `design.md` 记来源 → `status: NEGATIVE`** |

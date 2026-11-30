@@ -95,8 +95,14 @@
 | 复古未来 / 蒸汽波 | 透视网格、故障、拼贴 | 宽体、渐变字、假名混排 | 粉紫青、霓虹渐变 | `vaporwave poster`, `retro perspective grid`, `neon gradient` | 音乐、夜生活、潮流展 |
 | 新粗野主义 | 粗边框、直接、原始、高对比 | 粗体 / 等宽、超大字号 | 黑白 + 单一亮色 | `neo-brutalist poster`, `thick borders`, `raw high contrast`, `oversized monospace type` | 独立品牌、街头、宣言式活动 |
 | 侘寂 / 日式极简 | 不对称、自然留白、低密度 | 细体、竖排、弱对比 | 大地色、墨色、纸白 | `wabi-sabi poster`, `soft negative space`, `earth tone palette`, `subtle vertical typography` | 茶道、书店、生活方式 |
+| 酸性设计 | 扭曲流体、金属质感、超现实拼贴、突破网格 | 变形字、流体字、实验性排版 | 荧光绿/紫/银、液态金属渐变 | `acid design poster`, `liquid metal type`, `distorted experimental typography`, `acidic fluorescent gradient` | 音乐节、潮牌、数字艺术展 |
+| Y2K / 千禧复古 | 高饱和拼贴、未来主义、窗口与气泡元素 | 圆润粗体、光泽立体字、混排 | 银、荧光粉蓝、糖果色 | `Y2K poster`, `chrome bubble typography`, `glossy futuristic shapes`, `candy-color palette` | 潮流品牌、快消、年轻活动 |
+| 极繁主义 | 元素密集、装饰堆叠、丰富图案 | 多字体混排、装饰字 | 高饱和多色、繁复图案 | `maximalist poster`, `ornate dense composition`, `eclectic pattern layering`, `multiple typeface mixing` | 时尚、艺术展、节庆 |
+| 3D 黏土 / 毛绒 | 中心大字 + 立体柔软主体、玩具感 | 圆润 3D 立体字 | 马卡龙、粉彩、柔和渐变 | `3D clay poster`, `soft plush 3D lettering`, `claymation texture`, `pastel gradient` | 亲子、玩具、生活方式、可爱风品牌 |
+| 玻璃态 / 新拟态 | 卡片层叠、半透明磨砂、柔和投影 | 简洁无衬线、字重克制 | 低饱和灰蓝/米白、微弱高光 | `glassmorphism poster`, `frosted glass panels`, `soft neumorphic shadows`, `muted pastel palette` | 科技产品、App、金融、极简品牌 |
+| 杂志拼贴 / 手工混合 | 撕纸、错位的影像拼贴、裁剪感 | 字体大小强对比、剪报字 | 新闻纸、黑白 + 一处亮色 | `zine collage poster`, `torn paper cutout`, `ransom-note typography`, `newsprint texture` | 独立杂志、音乐、亚文化、艺术活动 |
 
-- 用户点名流派 → 原样保留流派名并按本表补全特征；用户说「高级一点」但没点名 → 给 2–3 个候选流派让用户选，不静默替用户定流派。
+- 用户点名流派 → 原样保留流派名并按本表补全特征；用户说「高级一点」但没点名 → **给 3–4 个候选流派让用户选，不静默替用户定流派**；用户说「换一批 / 都不行 / 再来几组」→ 按候选批次规则排除已展示项后给下一批，见 `question-playbooks.md` §1.2。
 - 用户点名的流派与版式/字体/色彩要求冲突时，以用户显式要求为准，流派退为背景参考并登记 `assumptions`。
 
 ---
