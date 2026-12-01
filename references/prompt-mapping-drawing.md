@@ -326,7 +326,7 @@
 
 ## 人物外观 → 专业词（§3.14 ①）
 
-> 这几组是**人物锚点同一槽位内一次结构化追问**的子项：用户没说就问或经具象候选选中，禁止「典型美女 / 场景标配 / 通用网红脸」脑补；人物皮肤衣物哑光按 §3.8.1，皮肤纹理与年龄档按 §3.8.2，脸型 / 痣 / 辨识度按 §3.16（`beauty-details.md` 为候选素材库、不替用户裁决审美），比例与褶皱按 §3.12、身材三轴（胖瘦 / 体型 / 头身比与腰线）按 §3.18 与 `body-proportions.md`，不因本表覆盖。
+> 这几组是**人物锚点同一槽位内一次结构化追问**的子项：用户没说就问或经具象候选选中，禁止「典型美女 / 场景标配 / 通用网红脸」脑补；人物皮肤衣物哑光按 §3.8.1，皮肤纹理与年龄档按 §3.8.2，脸型 / 辨识度按 §3.16（`beauty-details.md` 为判据与候选库、不替用户裁决脸型）；**痣是唯一例外——用户点名逐字照办，未点名由 Agent 按该文件 §1.1 自主判定点不点与四要素、不追问、明细写依据**，比例与褶皱按 §3.12、身材三轴（胖瘦 / 体型 / 头身比与腰线）按 §3.18 与 `body-proportions.md`，饰品（戴不戴 / 品类 / 款式 / 材质 / 光泽 / 四轴搭配）按 §3.19 与 `accessories-guide.md`，不因本表覆盖。
 
 | 子项 | 用户说 | 专业修饰词 |
 |------|--------|-----------|
@@ -339,8 +339,9 @@
 | 状态神情 | 放松 / 紧绷 / 慵懒 / 专注 | `relaxed expression, at ease` / `tense jaw, guarded look` / `languid posture, half-lidded eyes` / `focused gaze, slight brow furrow`；情绪词转成光+色+构图落点 |
 | **年龄档 / 皮肤质感** | 青年（默认候选）/ 中年 / 中老年；光滑细腻 / 自然纹理 / 岁月质感 | 青年：`smooth youthful skin, fine natural texture, even skin tone, matte, subtle natural pores`，反向排 `weathered skin, bulging veins, age spots, liver spots, excessive moles, deep wrinkles`（**不排 `natural skin texture, subtle pores`**）；痣 1–2 颗、无斑、青筋极轻微或不写。中年：`natural mature skin texture, fine expression lines, matte`；中老年：`age-appropriate natural wrinkles and texture, matte`。「水嫩 / 光滑」走 `smooth supple matte skin` 仍是零镜面，只有明确「水光肌」才走 §3.8.1 A/B。见 §3.8.2 |
 | **脸型 / 骨相** | 鹅蛋 / 瓜子 / 方 / 圆 / 长 / 菱形 | `oval face, soft balanced proportions` / `heart-shaped face, tapered chin` / `square jaw, defined jawline` / `round face, full cheeks` / `long oval face, straight jawline` / `diamond face, high cheekbones`；**写具体脸型+骨相，禁 `beautiful face / perfect face`**；过 §3.12 ① 自然比例。无优劣排序，由用户选。见 §3.16 |
-| **痣（位置+大小+颜色+数量）** | 眼尾泪痣 / 眉中 / 鼻翼 / 颧骨 / 唇缘（高风险） | 眼尾：`a single tiny dark brown mole below the outer eye corner, tear mole`（点睛）；眉中：`a small mole hidden within the eyebrow`；鼻翼：`one tiny mole beside the nostril, subtle`；颧骨：`a small mole high on the cheekbone`；**唇缘大痣默认不写**，用户点名才写 `a small deliberate beauty mark above the upper lip` 并注明 character look。反向只对已写痣排 `mole misplaced, enlarged mole, smudged mole`；痣数守 §3.8.2 年龄档预算。详见 `beauty-details.md` |
+| **痣（位置+大小+颜色+数量）** | 眼尾泪痣 / 眉中 / 鼻翼 / 颧骨 / 唇缘（高风险）／不点 | **不追问**：用户点名则逐字照办（含「不要痣」）；未点名则按 `beauty-details.md` §1.1 判定点不点与四要素、明细写一句依据标 `agent_decision`。眼尾：`a single tiny dark brown mole below the outer eye corner, tear mole`（点睛）；眉中：`a small mole hidden within the eyebrow`；鼻翼：`one tiny mole beside the nostril, subtle`；颧骨：`a small mole high on the cheekbone`；**唇缘大痣默认不写**，用户点名 character look 或整体丑化 / 反差造型才写 `a small deliberate beauty mark above the upper lip` 并注明。反向只对已写痣排 `mole misplaced, enlarged mole, smudged mole`，用户点名的痣不排；痣数守 §3.8.2 年龄档预算；「有特色」不等于必须点痣。详见 `beauty-details.md` §1.1 |
 | **辨识度维度** | 骨相 / 眼型眼距 / 鼻 / 唇 / 面部留白 / 记忆点 | `defined jawline, high cheekbones` / `monolid eyes, wide-set eyes` / `straight narrow nose` / `thin upper lip with defined cupid's bow` / `spaced features, open face` / `slight natural asymmetry`；「模特脸/高级脸」至少落 2 项且经候选选中，**禁通用网红脸**；可描述客观特征，不复刻真人身份姓名。见 §3.16 |
+| **饰品 / 配饰** | 不戴 / 头饰 / 耳饰 / 颈饰 / 手饰 / 腰饰 / 脚饰 / 身体饰品 / 眼镜 | **必先问戴不戴**：没答 / 随便 / 喊停到顶按「不戴」并标 assumption，禁止默认戴；不戴时 `slots.accessories = none` 且反向排 `jewelry, accessories`。选戴按需组合 `hair clip, barrette, headband` / `stud earrings, hoop earrings, dangle earrings` / `delicate chain necklace, choker, gemstone pendant` / `plain band ring, bangle, chain bracelet, wristwatch` / `thin belt, chain belt, waist chain` / `anklet, toe ring` / `brooch, badge, nose ring` / `black frame glasses, sunglasses`，每类走固定 10 候选（池子客观不足按实数）；款式 `minimalist fine-line` / `vintage filigree` / `geometric angular` / `baroque ornate` / `oriental classical` / `streetwear` / `Y2K chunky` / `gothic` / `bohemian` / `industrial`；材质 `polished gold` / `rose gold` / `sterling silver` / `platinum` / `titanium steel` / `pearl` / `jade` / `diamond` / `colored gemstone` / `leather` / `enamel`；光泽 `high-polish mirror finish` / `brushed matte metal` / `sandblasted matte` / `diamond sparkle` / `soft pearl iridescence` / `oxidized antique` / `glossy enamel` / `frosted matte`（**仅饰品本体**）。四轴搭配核对见 `accessories-guide.md` §4；饰品光泽不得转移到皮肤衣物（人物仍 `matte skin, matte fabric`）；多图饰品身份常量一致。见 §3.19 |
 
 ---
 
@@ -436,3 +437,18 @@ nsfw, lowres, bad anatomy, bad hands, text, error, missing fingers, extra digit,
 | sampler | 采样器 | DPM++ 2M Karras, Euler a |
 | width x height | 尺寸 | 512x512, 768x768, 1024x768 |
 | denoising | 重绘幅度(0-1) | 0.4-0.7 |
+
+---
+
+## 生图过程控制 → 阶段提示词词表（§3.20 / §3.21）
+
+> **仅 `GENERATE` 分支内部使用**，不进交付 Prompt、不展示给用户。阶段提示词由本轮定稿正反向 Prompt 派生，只加阶段控制描述，不改用户确认槽位。
+
+| 阶段 | 锁定 | 可用控制词（按平台语法选用） | 阶段质检反面词（仅内部） |
+|------|------|------------------------------|--------------------------|
+| ① 色块图 | 主色 / 辅色 / 强调色、色块面积、构图位置 | `flat color blocks, solid fills, clean edges, no gradient, no texture, no shading` | `gradient shading, textured fill, photographic detail` |
+| ② 3D 白膜图 | 轮廓、体积、头身比与腰线、姿态、机位焦段 | `neutral clay / white model render, untextured, matte neutral gray, even flat lighting, clean silhouette` | `colored clay, textured surface, painted material` |
+| ③ 线稿图 | 五官、服饰结构、饰品形态与位置、道具、褶皱走向 | `clean monochrome line art, even line weight, no color fill, no shading` | `color fill, shaded rendering, painted texture` |
+| ④ 成图 | 全要素，且颜色 / 形体 / 细节与前三阶段一致 | 用本轮定稿正向 Prompt 全文 + 阶段产物作控制输入 | 用本轮定稿反向 Prompt；阶段崩点不并入 |
+
+**水印留白词（仅工具实际带水印时）**：正向 `a completely flat pure white blank band across the bottom quarter of the image, no reflection, no texture, no light spot, no gradient, no shadow, no text`；独立负向字段 / 后缀型平台补 `reflection in bottom area, textured bottom band, light spot on blank area, objects in bottom quarter, floor line in blank area`；无独立负向字段平台给正向等价改写（底部整段纯白、无任何元素）。留白按**画面高度**上 3 下 1，4:3 示例为上方 3/4 放全场景、底部 1/4 纯白；不把 `watermark` 当作本规则可消除对象。详见 `watermark-safe-zone.md`、`staged-generation-guide.md`。

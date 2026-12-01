@@ -46,7 +46,7 @@
     ],
     "desired_effect": "让展会现场走过的人远远就能认出是我们的扬声器，觉得这个品牌专业、值得停下来看；来源：用户确认",
     "anchors": [
-      {"name": "年轻女性", "type": "person", "source": "user", "attributes": {"identity": "品牌模特", "appearance": "25 岁、五官柔和", "hair": "深棕长直发", "body_type": "匀称（A 胖瘦量级）", "body_shape": "S 型沙漏：肩臀平衡、腰明显细（B 体型分布）", "body_proportion": "时尚 8 头身 + 三七分高腰线（C）：long legs starting high on the torso, natural joint placement", "clothing": "浅色西装套裙、哑光面料", "pose": "侧躺凝视镜头", "expression": "微笑", "state": "放松", "age_tier": "青年", "skin_texture": "smooth youthful skin, fine natural texture, even tone, matte；痣 1 颗、无斑、青筋不写", "face_shape": "鹅蛋脸、清晰下颌线", "mole_details": {"location": "外眼角下方", "size": "米粒大（约 2mm）", "color": "深褐", "count": 1, "effect": "泪痣、点睛"}, "distinctiveness": ["单眼皮", "眼距略宽"]}},
+      {"name": "年轻女性", "type": "person", "source": "user", "attributes": {"identity": "品牌模特", "appearance": "25 岁、五官柔和", "hair": "深棕长直发", "body_type": "匀称（A 胖瘦量级）", "body_shape": "S 型沙漏：肩臀平衡、腰明显细（B 体型分布）", "body_proportion": "时尚 8 头身 + 三七分高腰线（C）：long legs starting high on the torso, natural joint placement", "clothing": "浅色西装套裙、哑光面料", "pose": "侧躺凝视镜头", "expression": "微笑", "state": "放松", "age_tier": "青年", "skin_texture": "smooth youthful skin, fine natural texture, even tone, matte；痣 1 颗、无斑、青筋不写", "face_shape": "鹅蛋脸、清晰下颌线", "mole_details": {"location": "外眼角下方", "size": "米粒大（约 2mm）", "color": "深褐", "count": 1, "effect": "泪痣、点睛", "source": "agent_decision", "basis": "用户要清冷有故事感，泪痣作记忆点且青年档 1 颗未超预算；用户未点名痣、未追问"}, "distinctiveness": ["单眼皮", "眼距略宽"], "accessories": "细银锁骨链 + 小珍珠耳钉 + 简约腕表（用户候选选中，3 类）"}},
       {"name": "扬声器", "type": "product", "source": "user", "attributes": {"category": "书架音箱", "shape": "长方体木质箱体", "color": "胡桃木色", "material": "木纹+金属网罩", "presentation": "场景中置于展台"}}
     ],
     "anchor_relation": "人物在后侧躺，产品在前展台上，人物视线落向产品；第一焦点为产品"
@@ -58,14 +58,27 @@
     "lighting": {"value": "45° 前侧柔光，1:2，3200K", "source": "user", "confirmed": true},
     "scene_relation": {"value": "暖米白穿搭呼应米白墙面；窗光落左脸颊（人物哑光）；杯在手边桌上；主体约占 1/2；背景减饱和不抢焦点", "source": "user", "confirmed": true},
     "skin_texture": {"value": "青年档：smooth youthful skin, fine natural texture, even tone, matte；痣 1 颗、无斑、青筋不写；反向排 bulging veins / age spots / rough skin texture", "source": "user", "confirmed": true},
-    "beauty_details": {"value": "鹅蛋脸+清晰下颌线；外眼角下方米粒大深褐泪痣 1 颗、无其他痣；单眼皮+眼距略宽 → 清冷有记忆点、非通用网红脸", "source": "candidate", "confirmed": true},
+    "beauty_details": {"value": "鹅蛋脸+清晰下颌线（候选选中）；外眼角下方米粒大深褐泪痣 1 颗、无其他痣（Agent 判定，依据：清冷故事感 + 青年档预算）；单眼皮+眼距略宽 → 清冷有记忆点、非通用网红脸", "source": "candidate", "mole_source": "agent_decision", "mole_basis": "用户未点名痣；按整体清冷故事感判定泪痣作记忆点，未超青年档 1–2 颗预算，未追问", "confirmed": true},
     "body_proportions": {"value": "A 匀称量级 + B S 型沙漏 + C 时尚 8 头身 / 三七分高腰线；正向 high waistline, long legs starting high on the torso, natural joint placement；反向排 short legs / low waistline，禁排 elongated limbs（用户要长腿）", "source": "candidate", "confirmed": true},
+    "accessories": {"value": "细银锁骨链 + 小珍珠耳钉 + 简约腕表；high-polish silver / soft pearl iridescence（仅饰品本体）+ matte skin, matte fabric；四轴搭配已核对；多图身份常量一致", "source": "candidate", "confirmed": true},
     "brand_context": {"value": "Ruiyin / 专业稳重 / 主打扬声器 / 外贸参展 / 采购商 / 让观众驻足", "source": "user", "confirmed": true},
     "copy_source": {"value": "user", "source": "user", "confirmed": true},
     "copy_strategy": {"value": "载体=展会侧墙；目标=远距认出品牌并驻足；话术=一句主张+单一产品远读；尺度=无绝对化与编造数字；未混用其他载体策略", "source": "user", "confirmed": true},
     "visual_params": {"value": "85mm + 平视 + 45° 柔光 1:2 + 3200K + f/2 浅景深；无互斥", "source": "user", "confirmed": true},
     "mood": {"value": "安静治愈（3200K 柔光 + 暖橙低饱和 + 留白）", "source": "user", "confirmed": true},
     "exclusions": {"value": ["文字", "水印"], "source": "user", "confirmed": true}
+  },
+  "generation": {
+    "capability": {"chainable": true, "source": "observed", "note": "工具能把上一阶段图像作为下一阶段参考", "checked_at": "2026-12-01T16:40:00+08:00"},
+    "stages": [
+      {"image_index": 1, "stage": "color_block", "path": "output/stages/1_color.png", "locked": "主色/辅色/面积/构图位置", "passed": true, "checked_at": "2026-12-01T16:41:00+08:00"},
+      {"image_index": 1, "stage": "clay_model", "path": "output/stages/1_clay.png", "locked": "轮廓/比例/姿态/机位", "passed": true, "checked_at": "2026-12-01T16:42:00+08:00"},
+      {"image_index": 1, "stage": "line_art", "path": "output/stages/1_line.png", "locked": "五官/服饰/饰品/道具细节线", "passed": true, "checked_at": "2026-12-01T16:43:00+08:00"},
+      {"image_index": 1, "stage": "final", "path": "output/1_final.png", "locked": "全要素且与前三阶段一致", "passed": true, "checked_at": "2026-12-01T16:44:00+08:00"}
+    ],
+    "degraded_stages": [],
+    "watermark": {"has_watermark": true, "source": "user", "ratio_split": "top3:bottom1", "checked_at": "2026-12-01T16:40:00+08:00"},
+    "note": "阶段提示词与中间图不交付，只交最终成图；未生成时本对象不存在"
   },
   "open_questions": ["光从哪里来？"],
   "compose_confirmation": {
@@ -124,8 +137,9 @@
 | `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions`；「哪种角度产生什么效果」见 `visual-parameters.md` §3，效果词须走候选批次由用户选 |
 | `slots.scene_relation` | 主体+环境同框时必填；色彩/质感/光线/道具呼应至少一项 + 人景主次占比 + 空间层次 | 观感项须用户确认或经具象候选选中，禁止「场景标配」脑补；人物外观（穿搭/发型发色/身材三轴/状态神情）写入 `intent.anchors[].attributes`，同一锚点槽内一次结构化追问，不按子项追加次数；见 `prompt-quality-rules.md` §3.14 |
 | `slots.body_proportions` | 含人物时必填；A 胖瘦量级 + B 体型分布（S 型/漏斗/梨/苹果/矩形/倒三角）+ C 头身比与视觉腰线/腿身比 | 三轴都须用户点名或经具象候选选中，Agent 不自行选美、不默认拉腿；只写「匀称」不算身材填完；长腿档正向写关节锚（`natural joint placement, anatomically coherent limbs`）、反向禁排 `elongated limbs` 改排 `disjointed joints, uneven leg length`；多图/四视图作身份常量逐视图一致；写入 `intent.anchors[].attributes.body_type` / `body_shape` / `body_proportion`；见 `prompt-quality-rules.md` §3.18 与 `body-proportions.md` |
+| `slots.accessories` | 含人物时必填（可为 `none`）；不戴 = 显式排除，戴 = 品类（头/耳/颈/手/腰/脚/身体/眼镜）+ 数量 + 佩戴位置 + 款式 + 材质 + 光泽 + 四轴搭配依据 + 反光分区 + 多图说明 | 戴不戴属观感项，必在人物锚点槽问一次；用户没答/随便/喊停到顶按 `none` 落盘并标 `assumption`，**禁止默认戴**；选戴则品类/款式/材质/光泽经用户点名或候选批次选中（固定 10 个），并入同一锚点槽一次追问、不追加 12 问；四轴（衣服/身份/性格/人物特征）连读核对，违和给 A/B、默认维持用户要求；饰品高光只落本体、人物皮肤衣物仍哑光（§3.8.1）；默认 ≤3 类；多图身份常量一致；写回 `intent.anchors[].attributes.accessories`；见 `accessories-guide.md` 与 §3.19 |
 | `slots.skin_texture` | 含人物时必填；年龄档 + 正向皮肤词 + 反向老化崩点 + 痣/斑/青筋预算 | 年龄档属观感项，须用户确认或经具象候选选中，Agent 不自行判青年；青年档光滑细腻哑光、痣 1–2 颗、无斑、青筋极轻微或不写；「水嫩/光滑」仍是零镜面纹理诉求；写回人物锚点 `attributes.age_tier` / `attributes.skin_texture`；见 `prompt-quality-rules.md` §3.8.2 |
-| `slots.beauty_details` | 用户提外貌 / 痣 / 脸型 / 模特脸时必填；脸型 + 痣四要素 + 辨识度维度 + 气质依据 | 全是观感项，须用户点名或经具象候选选中，Agent 不裁决美不美、不生成通用网红脸；模特脸 / 高级脸拆成 ≥2 项可判据维度；痣数守 §3.8.2 年龄档预算；写回人物锚点 `attributes.face_shape` / `attributes.mole_details` / `attributes.distinctiveness`；素材见 `beauty-details.md`，规则见 §3.16 |
+| `slots.beauty_details` | 用户提外貌 / 痣 / 脸型 / 模特脸 / 有特色时必填；脸型 + 痣四要素（含来源）+ 辨识度维度 + 气质依据 | **脸型 / 辨识度维度**属观感项，须用户点名或经具象候选选中，Agent 不替他定脸型、不生成通用网红脸；模特脸 / 高级脸拆成 ≥2 项可判据维度。**痣是唯一例外**：用户点名（含「不要痣」）则逐字照办、`mole_source: user`；未点名则由 Agent 按 `beauty-details.md` §1.1 判定点不点与四要素、`mole_source: agent_decision` 并写 `mole_basis` 一句依据，**不追问、不列为缺项、不标 assumption**；「有特色」不等于必须点痣；痣数守 §3.8.2 年龄档预算；写回人物锚点 `attributes.face_shape` / `attributes.mole_details` / `attributes.distinctiveness`；多图痣位锁定为身份常量；规则见 §3.16 |
 | `slots.brand_context` | 画面 / 物料含文案时必填；品牌名 / 调性 / 主打方向 / 业务 / 目标受众 / 传播目的 | 用户已给过的直接复用、标 `source: user` 不重复问；品牌名/认证/数据属可核查事实，用户没给不写、不许编；六项并入标题文案槽一次结构化追问，不按子项追加次数；见 `copywriting-guide.md` §2 与 `prompt-quality-rules.md` §3.17 |
 | `slots.copy_source` | 画面含文案时必填；`user`（用户提供逐字）/ `agent`（用户明确授权代写）二选一 | 用户没给文案也没授权不出稿；「写点吸引人的」不算授权；代写稿须品牌上下文齐 + 用户逐字确认才定稿；用户提供则原样采用不润色 |
 | `slots.copy_strategy` | 画面含文案时必填；载体 + 目标行为 + 话术策略 + 真实尺度检查 | 先定载体再写文案，一个载体一个主诉求；杂志封面/宣传单/展会/社媒等策略表见 `copywriting-guide.md` §4；禁绝对化用语与编造数字、禁标题党虚假承诺；用户提供文案时只写来源与载体、不评价好坏 |
@@ -141,6 +155,8 @@
 | `negative_prompt.pasteable` | true / false | 不可粘贴平台必须同时有 `positive_rewrite` |
 | `negative_prompt.sources` | 数组 | 四类来源标记，便于追溯 |
 | `negative_prompt.consistent_with` | 整数 | 对应的正向版本号；正向变更未重算视为未完成 |
+| `generation` | 对象 / 不存在 | **仅 `GENERATE` 分支存在**；用户只要 Prompt 时不写。`capability` 记工具能否链式使用上一阶段图像（`chainable` / `source` / `note` / `checked_at`），不按工具名预设、不编造参数；`stages[]` 逐图逐阶段记 `image_index` / `stage`（`color_block` / `clay_model` / `line_art` / `final`）/ `path` / `locked` / `passed` / `checked_at`；`degraded_stages` 记跳过的环节；`watermark` 记 `has_watermark` / `source` / `ratio_split: top3:bottom1` / `checked_at`，无水印工具写 `false` 且不人为留白 |
+| `generation.stages[].path`（中间图） | `output/stages/` 下路径 | 色块图 / 白膜图 / 线稿图只作内部质检，**不交付、不展示**；用户明确要看才单独给出；最终成图路径写 `output/` 与 `design.md` |
 
 ---
 
@@ -152,9 +168,10 @@
 | 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
 | `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`、`intent.anchors`（逐字拆出全部用户点名锚点）**，再抽槽位；海报按用途表补 `source: purpose` 项 |
 | `CLARIFY` 第一问拿到效果 | 写 `intent.desired_effect`（用户亲口，不得是 Agent 反推）；形容词/风格名不算，继续追问到可感知成效 |
-| 用户答完人物锚点 / 背景的结构化清单 | 写 `intent.anchors[].attributes`（`hair` / `body_type` / `body_shape` / `body_proportion` / `clothing` / `state` / `age_tier` / `skin_texture` 等）、`slots.skin_texture`（年龄档+皮肤词+预算）、`slots.body_proportions`（三轴档位+关节锚+反向边界）与 `slots.scene_relation`（呼应 / 占比 / 层次）；同一槽内一次追问不按子项计数，用户答不出的子项才单独走候选批次并写回 `candidate_history` |
+| 用户答完人物锚点 / 背景的结构化清单 | 写 `intent.anchors[].attributes`（`hair` / `body_type` / `body_shape` / `body_proportion` / `clothing` / `state` / `age_tier` / `skin_texture` 等）、`slots.skin_texture`（年龄档+皮肤词+预算）、`slots.body_proportions`（三轴档位+关节锚+反向边界）与 `slots.scene_relation`（呼应 / 占比 / 层次）；同一槽内一次追问不按子项计数，用户答不出的子项才单独走候选批次并写回 `candidate_history`；**痣不在该追问清单内**——用户点名则照办，未点名由 Agent 按 `beauty-details.md` §1.1 判定时写回 `mole_details`（`source: agent_decision` + `basis`） |
 | 用户确认年龄档或经候选选中 | 写 `intent.anchors[].attributes.age_tier` 与 `slots.skin_texture`（`source: user` / `candidate`，`confirmed: true`）；用户喊停或 12 问到顶仍未定档才按青年默认并标 `assumption`；正向变更时重算皮肤反向崩点 |
-| 用户确认脸型 / 痣 / 辨识度或经候选选中 | 写 `intent.anchors[].attributes.face_shape` / `mole_details`（位置+大小+颜色+数量+effect）/ `distinctiveness` 与 `slots.beauty_details`，标 `source: user` / `candidate`、`confirmed: true`；用户未点名不得由 Agent 代填，喊停到顶则在明细标 `assumption: 外貌细节未确认` 且正向不写具体痣位与脸型词 |
+| 用户确认脸型 / 辨识度或经候选选中（痣单独按来源写） | 写 `intent.anchors[].attributes.face_shape` / `distinctiveness` 与 `slots.beauty_details`，标 `source: user` / `candidate`、`confirmed: true`；脸型喊停到顶仍未定则在明细标 `assumption: 脸型未确认` 且正向不写具体脸型词。**痣分流**：用户点名（含「不要痣」）→ 写 `mole_details`（位置+大小+颜色+数量+effect，`source: user`，`confirmed: true`）逐字照办；用户未点名 → Agent 按 `beauty-details.md` §1.1 判定点不点与四要素，写 `mole_details`（`source: agent_decision` + `basis` 一句依据）与 `slots.beauty_details.mole_source` / `mole_basis`，**不追问、不标 assumption、不算缺项**；「有特色」不自动触发点痣 |
+| 用户确认不戴饰品 / 选戴并定品类款式材质光泽 | 不戴则写 `slots.accessories.value = none` 并登记显式排除项、反向写饰品排除词；选戴则写 `slots.accessories`（各子项 `source: user` / `candidate`、`confirmed: true`）与 `intent.anchors[].attributes.accessories`，标四轴搭配依据 + 饰品光泽只落本体 + 多图身份常量；用户没答/随便/喊停到顶仍未定才按 `none` 落盘并标 `assumption: 饰品未确认`，不得默认戴；正向变更时重算饰品反向崩点，不得把人像反光词写成饰品崩点 |
 | 用户给文案逐字内容 / 明确授权代写 | 用户提供则写 `slots.copy_source = user` 并把文案逐字记入 `slots.copy_text`（`source: user`，不润色）；用户授权代写则写 `slots.copy_source = agent`，先写 `slots.brand_context` 六项（`source: user` / `candidate`）、确定了载体就写 `slots.copy_strategy`（载体 + 目标 + 话术 + 尺度）；代写文案在 `CONFIRM` 逐字获认可后才写 `slots.copy_text`（`source: agent, confirmed: true`）；品牌事实用户没给不写、不许编 |
 | 用户贴入现成 Prompt 要求改 / 升级 / 优化 | 原文逐字写 `source_prompt`（含原文反向词则存 `negative_prompt.source_from_user`）→ 从原文抽槽位标 `source: user` → 复述确认基线；**未点名槽位冻结，不追问、不补齐** |
 | 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 与 `intent.anchors` 逐项对照候选稿：有锚点或要素丢失、被替换、被弱化、只留其一 → 先修正再写回；漂移不得带入下一状态 |
@@ -168,6 +185,9 @@
 | 用户点名某个候选 | 写 `slots.<槽位>.value` 并置 `confirmed: true` → `design.md` 记「第 N 批选定」→ 写回；停止向该槽位出候选 |
 | 用户说「不要 XX / 去掉 XX」 | 登记到 `slots.exclusions` → 写回 → 后续反向词必须包含该项 |
 | 用户说「改成 XX / 换 XX / 加个 XX」 | 只改目标 slot → 写回 → `design.md` 追加一行变更记录 |
+| 用户明确要求生成，进入 `GENERATE` | 先写 `generation.capability`（按当前工具实际能否链式用上一阶段图像判定）；水印状态确定则写 `generation.watermark`（带则上 3 下 1，不带则 `has_watermark: false`）；不确定才各问一句（不计入 12 问），没答按「不支持 / 不带」处理；**不写进 `prompt.txt`，不改已定稿正反向 Prompt** |
+| 分阶段每一步通过 | 写 `generation.stages[]`（图序 / 阶段 / 路径 / 锁定项 / 是否通过 / 时间）；漂移则重做该阶段并更新记录；跳过环节写 `generation.degraded_stages`；中间图存 `output/stages/` 不展示 |
+| 成图生成并通过一致性检查 | 写 `generation.stages[]` 的 `final` 项与成图路径到 `design.md` / `output/`；**只把成图交付用户**，中间三图不作为交付物 |
 | **正向 Prompt 定稿（确认/停止词/迭代新稿）** | **自动生成反向词 → 写 `negative_prompt` → 追加到 `prompt.txt` → `design.md` 记来源 → `status: NEGATIVE`** |
 | 状态迁移（CAPTURE→CLARIFY→NEGATIVE→…） | 更新 `status` 与 `updated_at` 后写回 |
 | 冲突产生或消除 | 更新 `conflicts` 后写回 |
@@ -212,5 +232,6 @@
 5. `intent.desired_effect` 非空且来自用户；本域必填槽位已逐项问完（或用户喊停/到顶并已确认接受缺项）；`compose_confirmation.restated_ok` 为 true 且 `answer` 为明确同意；用户只要 Prompt 不要成品同样须过这两步。
 6. N≥2 时 `image_count` 已落盘且等于交付张数；每张有独立正向 Prompt 与配对反向词，姿态/动作/表情未全张一致，差异场景依据已写入 `design.md`。
 7. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。
-8. 主体与环境同框时 `slots.scene_relation` 已确认且明细含「人景呼应」行；人物锚点 `attributes` 含穿搭 / 发型发色 / 身材三轴（胖瘦 / 体型 / 比例）/ 状态神情（或用户明示不需要的注明）。含人物时 `slots.skin_texture` 已确认、明细含「皮肤质感」行，年龄档经用户确认或候选选中（未定档走青年默认并标 `assumption`），正向皮肤词与反向老化崩点按档写全、痣/斑/青筋预算合规。含人物时 `slots.body_proportions` 已确认、明细含「身材比例与体型」行，A 胖瘦 / B 体型 / C 头身比与腰线三轴均经用户点名或候选选中（只写「匀称」不算齐全）、未自行选美或默认拉腿；长腿档正向含关节锚且反向未排 `elongated limbs`，多图 / 四视图比例体型一致。用户提外貌 / 痣 / 脸型 / 模特脸时 `slots.beauty_details` 已确认、明细含「美貌细节」行，脸型与痣四要素经用户点名或候选选中、模糊审美词已拆成 ≥2 项可判据维度、未生成通用网红脸、痣数未超年龄档预算、多图身份特征一致。画面含文案时 `slots.copy_source` 已定（用户提供则 `slots.copy_text` 逐字记录未润色；代写则 `slots.brand_context` 六项齐、`slots.copy_text` 已在 `CONFIRM` 获用户逐字认可）、`slots.copy_strategy` 已确认且明细含「品牌上下文 / 文案来源 / 文案策略」三行，先定载体再按载体写话术与排版、一个载体一个主诉求、无绝对化用语与编造数字（§3.17 与 `copywriting-guide.md`）。点名参数或效果词时 `slots.visual_params` 已确认、明细含「视觉参数组合」行，组合互斥已按 `visual-parameters.md` §4 检查；效果词对应的参数经候选批次由用户选定，非 Agent 自定。
-9. 自检表逐条列出 1–23 号闸门通过 / 未通过及原因，未通过项已修正后再交付。
+8. 主体与环境同框时 `slots.scene_relation` 已确认且明细含「人景呼应」行；人物锚点 `attributes` 含穿搭 / 发型发色 / 身材三轴（胖瘦 / 体型 / 比例）/ 状态神情（或用户明示不需要的注明）。含人物时 `slots.skin_texture` 已确认、明细含「皮肤质感」行，年龄档经用户确认或候选选中（未定档走青年默认并标 `assumption`），正向皮肤词与反向老化崩点按档写全、痣/斑/青筋预算合规。含人物时 `slots.body_proportions` 已确认、明细含「身材比例与体型」行，A 胖瘦 / B 体型 / C 头身比与腰线三轴均经用户点名或候选选中（只写「匀称」不算齐全）、未自行选美或默认拉腿；长腿档正向含关节锚且反向未排 `elongated limbs`，多图 / 四视图比例体型一致。用户提外貌 / 痣 / 脸型 / 模特脸 / 有特色时 `slots.beauty_details` 已确认、明细含「美貌细节」行：脸型与辨识度维度经用户点名或候选选中、模糊审美词已拆成 ≥2 项可判据维度、未生成通用网红脸；**痣用户点名则逐字照办且反向未误排、未点名则 `mole_source: agent_decision` 且 `mole_basis` 非空（含「不点」的依据）、未追问用户、未因「有特色」机械点痣**；痣数未超年龄档预算、多图身份特征一致。含人物时 `slots.accessories` 已确认且明细含「饰品搭配」行：已问戴不戴、未定按 `none` 并标 `assumption` 未默认戴，选戴则品类/款式/材质/光泽经用户点名或候选选中、与衣服/身份/性格/人物特征四轴连读无违和（或已注明刻意反差）、饰品高光只落本体而人物皮肤衣物仍哑光、反向未引正向没写的饰品或人像反光词、默认未超 3 类、多图饰品身份常量一致（§3.19 与 `accessories-guide.md`）。画面含文案时 `slots.copy_source` 已定（用户提供则 `slots.copy_text` 逐字记录未润色；代写则 `slots.brand_context` 六项齐、`slots.copy_text` 已在 `CONFIRM` 获用户逐字认可）、`slots.copy_strategy` 已确认且明细含「品牌上下文 / 文案来源 / 文案策略」三行，先定载体再按载体写话术与排版、一个载体一个主诉求、无绝对化用语与编造数字（§3.17 与 `copywriting-guide.md`）。点名参数或效果词时 `slots.visual_params` 已确认、明细含「视觉参数组合」行，组合互斥已按 `visual-parameters.md` §4 检查；效果词对应的参数经候选批次由用户选定，非 Agent 自定。
+9. 自检表逐条列出 1–30 号闸门通过 / 未通过及原因，未通过项已修正后再交付；用户未要求生成时第 29、30 条写「不适用（未进入 GENERATE）」。
+10. **生成分支附加条件（仅在用户明确要求生成时检查；Prompt 交付不走本条）**：`generation.capability` 已按实际工具能力记录，四步全支持则 `stages[]` 含 `color_block` / `clay_model` / `line_art` / `final` 四项且逐项 `passed: true`，成图与前三阶段颜色 / 形体 / 细节一致；部分支持则 `degraded_stages` 非空且已说明、未声称全链路；完全不支持则无伪造中间图、已说明并按定稿 Prompt 出图。带水印工具 `generation.watermark.has_watermark: true` 且 `ratio_split: top3:bottom1`，底部 1/4 整段纯白、水印未压住主体、冲突文案已上移未删；无水印工具 `has_watermark: false` 且无人为留白。中间图只在 `output/stages/`，交付给用户的只有最终成图；阶段提示词未写入 `prompt.txt`、未展示。
