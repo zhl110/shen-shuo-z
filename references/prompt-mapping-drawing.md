@@ -281,6 +281,7 @@
 |--------|----------|
 | 特写 | close-up shot, macro detail, extreme close-up, shallow depth of field, face filling frame |
 | 半身 | medium shot, waist-level framing, subject and environment balanced, environmental portrait |
+| 中近景 | medium close-up shot, chest-up framing, head and shoulders with upper torso, natural body proportions, undistorted anatomy（**比例高发崩点：不得拉长上半身/缩小头部/画长手臂；反向排 `distorted proportions, elongated limbs, oversized head, bad anatomy`**） |
 | 全身 | full body shot, standing pose, full length, space around subject |
 | 俯视 | top-down view, bird's eye view, overhead composition, flat lay, looking down |
 | 仰视 | low angle shot, worm's eye view, looking up, heroic perspective, towering subject |
@@ -298,6 +299,8 @@
 | 移轴/微缩 | tilt-shift lens, miniature effect, selective focus, toy-like scale |
 
 > 镜头/角度是绘图必填槽位：`景别 + 视角 + 焦段 + 景深` 四项齐全才算具体；用户没说时按主体类型与画面用途补全并登记 `assumptions`。
+>
+> **中近景/半身/特写的比例锚（§3.12 ①）**：这三类景别身体只露一部分，是比例失调高发区——正向必须写明焦段与透视口径（标准 50mm 自然透视 / 中焦 85mm 压缩），并写「身体比例自然、符合解剖」，不得为填满画面拉长上半身、缩小头部或画长手臂；反向排 `distorted proportions, elongated limbs, oversized head, bad anatomy`。这是具体判据，不是 `perfect anatomy, 8K` 这类空词。
 
 ---
 
@@ -322,6 +325,8 @@
 ## 材质纹理 → 专业修饰词
 
 > **人物反光绝对规则（§3.8.1）**：下表含 `glossy / satin sheen / specular / reflective / wet reflections` 等光泽词，**只用于环境、道具、产品或静态物件**；只要画面含人物，这些词不得套到人物皮肤、衣物、头发上——人物段必须显式哑光、反向必须排人像反光崩点。用户明确要水光效果并经 A/B 选 A 是唯一例外。
+>
+> **衣物褶皱克制（§3.12 ④）**：写人物衣料时，褶皱/鼓包只落在受力点与关节处（腋下、肘弯、腰侧、坐姿接触处），每处少量、顺布料走向；不得把 `elegant folds / drapery` 理解成满身褶皱。正向用 `a few natural fabric folds at the elbows and waist, smooth drape elsewhere, matte cloth`，反向排 `excessive wrinkles, lumpy fabric, bulging clothing, rubbery cloth folds`。
 
 | 用户说 | 专业修饰词 |
 |--------|----------|
