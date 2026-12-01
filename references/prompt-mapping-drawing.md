@@ -96,7 +96,7 @@
 | 子风格 | 专业修饰词 | 关键词/画师参照 |
 |--------|-----------|----------------|
 | **日本动画/赛璐珞风** | cel-shaded anime, flat color with sharp shadows, hand-drawn frames, off-white highlights, 90s anime | Ghibli, Satoshi Kon |
-| **现代动漫** | modern anime style, soft cel shading, gradient hair, detailed eyes, glossy textures, digital coloring | Makoto Shinkai, Ufotable |
+| **现代动漫** | modern anime style, soft cel shading, gradient hair, detailed eyes, glossy textures（**仅限环境/道具，不得作用于人物皮肤与衣物；人物段须补哑光**）, digital coloring | Makoto Shinkai, Ufotable |
 | **吉卜力** | Studio Ghibli style, Miyazaki aesthetic, hand-painted backgrounds, fluffy clouds, green fields, gentle warmth | Hayao Miyazaki |
 | **经典迪士尼** | classic Disney style, rubber hose animation, platinum age, smooth round lines, fairy tale, expressive faces | 1930s-1940s Disney |
 | **美式卡通** | cartoon style, thick outlines, bold colors, exaggerated proportions, humorous, squash and stretch | Cartoon Network, SpongeBob, Adventure Time |
@@ -229,14 +229,14 @@
 | **浮空岛/幻想** | floating islands, fantasy skyland, gravity defying, waterfalls falling into clouds, epic scale | Avatar, Laputa |
 | **水下世界** | underwater realm, submerged ruins, coral palace, deep sea luminescence, watery refraction, mermaid | |
 | **蒸汽火车/列车** | train aesthetic, locomotive, railroad journey, steam engine, nostalgic rail | |
-| **城市雨夜** | rainy city street, wet asphalt reflections, neon lights on wet ground, umbrella, night mood, melancholic | |
+| **城市雨夜** | rainy city street, wet asphalt reflections, neon lights on wet ground, umbrella, night mood, melancholic（**湿反射仅限地面/环境；人物皮肤衣物照 §3.8.1 强制哑光，不写 wet look**） | |
 | **书房/图书馆** | library aesthetic, endless shelves, warm lamp light, wood paneling, cozy reading corner, quiet | |
 
 ---
 
 ## 候选批次池
 
-> 用于 `CLARIFY` 阶段出风格候选：本表 + 上文九大类完整表共同构成**可用池**，按 `question-playbooks.md` §1.2 从池中随机抽最多 10 个（不足给实数、不排序、末尾「换一批」）。本表只是池的组成部分，**不再有"首批优先取热门"的顺序含义**；换一批时排除已展示项后重新随机抽。用户点名大类时，只在该大类范围内抽。
+> 用于 `CLARIFY` 阶段出风格候选：本表 + 上文九大类完整表共同构成**可用池**，按 `question-playbooks.md` §1.2 从池中**固定抽满 10 个**（仅池子客观不足才给实数、不排序、末尾「换一批」）。本表只是池的组成部分，**不再有"首批优先取热门"的顺序含义**；换一批时排除已展示项后重新随机抽。用户点名大类时，只在该大类范围内抽。
 
 | 大类 | 热门子类（池内候选，无先后） |
 |------|----------------------|
@@ -264,7 +264,7 @@
 | 逆光 | backlit, rim light, silhouette edge glow, hair light, contre-jour, lens flare |
 | 侧光 | side lighting, Rembrandt lighting, dramatic shadows across face, split lighting |
 | 环境光 | ambient occlusion, soft global illumination, even lighting, bounce light, natural fill |
-| 霓虹光 | neon glow, volumetric neon, colored light bleed, chromatic aberration, reflected neon on wet surfaces |
+| 霓虹光 | neon glow, volumetric neon, colored light bleed, chromatic aberration, reflected neon on wet surfaces（**湿面反射限环境；人物按 §3.8.1 哑光**） |
 | 体积光 | volumetric lighting, god rays, crepuscular rays, atmospheric dust, light beams |
 | 舞台光 | spotlight, center illumination, focused beam, theatrical contrast, single source |
 | 顶光 | top down lighting, overhead studio light, sharp shadow under features, police lineup |
@@ -321,12 +321,14 @@
 
 ## 材质纹理 → 专业修饰词
 
+> **人物反光绝对规则（§3.8.1）**：下表含 `glossy / satin sheen / specular / reflective / wet reflections` 等光泽词，**只用于环境、道具、产品或静态物件**；只要画面含人物，这些词不得套到人物皮肤、衣物、头发上——人物段必须显式哑光、反向必须排人像反光崩点。用户明确要水光效果并经 A/B 选 A 是唯一例外。
+
 | 用户说 | 专业修饰词 |
 |--------|----------|
 | 毛线针织 | crochet texture, knitted yarn, visible stitch patterns, woolen fabric, looped threads |
-| 金属 | metallic surface, polished chrome, brushed steel, reflective, specular highlights |
-| 玻璃 | transparent glass, crystal clear, refractive, glossy, frosted texture, light caustics |
-| 丝绸 | silk fabric, satin sheen, flowing drapery, smooth glossy texture, elegant folds |
+| 金属 | metallic surface, polished chrome, brushed steel, reflective, specular highlights（**道具专属，禁套人物**） |
+| 玻璃 | transparent glass, crystal clear, refractive, glossy, frosted texture, light caustics（**道具专属，禁套人物**） |
+| 丝绸 | silk fabric, satin sheen, flowing drapery, smooth glossy texture, elegant folds（**做人物衣料时改哑光版本 `matte silk, non-reflective fabric`，另在反向排 `satin sheen on clothing`**） |
 | 粗糙 | rough texture, gritty surface, weathered, distressed, concrete grain |
 | 发光 | emissive, self-illuminating, glowing particles, bioluminescent, neon glow |
 | 木头 | wood grain, timber texture, polished mahogany, aged oak, natural organic surface |
