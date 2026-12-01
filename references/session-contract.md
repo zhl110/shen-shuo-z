@@ -44,13 +44,20 @@
       {"value": "扬声器产品", "source": "user"},
       {"value": "展会侧墙投放", "source": "user"}
     ],
-    "desired_effect": "让展会现场走过的人远远就能认出是我们的扬声器，觉得这个品牌专业、值得停下来看；来源：用户确认"
+    "desired_effect": "让展会现场走过的人远远就能认出是我们的扬声器，觉得这个品牌专业、值得停下来看；来源：用户确认",
+    "anchors": [
+      {"name": "年轻女性", "type": "person", "source": "user", "attributes": {"identity": "品牌模特", "appearance": "25 岁、五官柔和", "hair": "深棕长直发", "body_type": "匀称", "clothing": "浅色西装套裙、哑光面料", "pose": "侧躺凝视镜头", "expression": "微笑", "state": "放松"}},
+      {"name": "扬声器", "type": "product", "source": "user", "attributes": {"category": "书架音箱", "shape": "长方体木质箱体", "color": "胡桃木色", "material": "木纹+金属网罩", "presentation": "场景中置于展台"}}
+    ],
+    "anchor_relation": "人物在后侧躺，产品在前展台上，人物视线落向产品；第一焦点为产品"
   },
   "slots": {
     "subject": {"value": "年轻女性，侧躺，凝视镜头", "source": "user", "confirmed": true},
     "style": {"value": "写实摄影", "source": "user", "confirmed": true},
-    "camera": {"value": "平视半身，85mm 中长焦，浅景深", "source": "inferred", "confirmed": false},
-    "lighting": {"value": null, "source": null, "confirmed": false},
+    "camera": {"value": "平视半身，85mm 中长焦，浅景深", "source": "user", "confirmed": true},
+    "lighting": {"value": "45° 前侧柔光，1:2，3200K", "source": "user", "confirmed": true},
+    "scene_relation": {"value": "暖米白穿搭呼应米白墙面；窗光落左脸颊（人物哑光）；杯在手边桌上；主体约占 1/2；背景减饱和不抢焦点", "source": "user", "confirmed": true},
+    "visual_params": {"value": "85mm + 平视 + 45° 柔光 1:2 + 3200K + f/2 浅景深；无互斥", "source": "user", "confirmed": true},
     "mood": {"value": "安静治愈（3200K 柔光 + 暖橙低饱和 + 留白）", "source": "user", "confirmed": true},
     "exclusions": {"value": ["文字", "水印"], "source": "user", "confirmed": true}
   },
@@ -102,11 +109,15 @@
 | `intent.verbatim` | 字符串，用户原始意图的逐字记录 | 在 `CAPTURE` 由用户原话写入，不润色、不缩写；迭代默认冻结，只有用户明确改变目的才更新，并在 `design.md` 留「原意图→新意图」记录 |
 | `intent.essentials` | 数组，每项 `{value, source}` | 不可丢失的要素；`source: user` 来自用户原话，`source: purpose` 来自海报「用途→不可丢要素」表；每轮 `COMPOSE`/`ITERATE` 后逐项对照，丢失或被弱化即判漂移并修正 |
 | `intent.desired_effect` | 字符串 / null | 用户亲口说出的最终效果（给谁看 / 看完要做什么或感受到什么）；`CAPTURE` 时置 null，`CLARIFY` 第一问问出后写入；形容词或风格名不算答出；为 null 时禁止进入 `CONFIRM` 获准出稿 |
+| `intent.anchors` | 数组 / null | 用户原话点名的具象锚点，逐字登记 `{name, type: person\|product\|animal\|symbol\|place, source: user, attributes}`；`CAPTURE` 时拆出全部锚点，≥2 个不得合并成单一「主视觉」；`CLARIFY` 逐个问清 `attributes`（人物：身份/外貌/着装/姿态/表情；产品：品类/外形/颜色/材质/呈现形态），用户没说的观感项必须问或经具象候选选中，不得脑补；无用户点名锚点时填 null 或空数组。见 `prompt-quality-rules.md` §3.13 |
+| `intent.anchor_relation` | 字符串 / null | 多锚点的主次（谁是第一焦点）、相对位置、互动关系；`CLARIFY` 与锚点属性一并确定，决定海报信息层级；单锚点填 null |
 | `compose_confirmation.restated` | 字符串 / null | 出稿前复述给用户的一句话理解（效果 + 关键要求）；用户认可后 `restated_ok: true`，纠正则回 `CLARIFY` 修正并重述 |
 | `compose_confirmation.restated_ok` | true / false / null | 用户是否认可复述；非 true 时禁止进入 `COMPOSE` |
 | `slots.*.source` | `user` / `inferred` / `default` / `archive` | `user` 值不可被补全覆盖；`archive` 表示经用户点名确认后从存档继承，须在中文明细标注来源 |
 | `slots.*.spec_class`（可选） | `constant` / `increment` / `exclusion` | 仅分段产物使用：整篇成立→`constant`，只作用某段→`increment`，不希望出现→`exclusion`；单段产物不填 |
-| `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions` |
+| `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions`；「哪种角度产生什么效果」见 `visual-parameters.md` §3，效果词须走候选批次由用户选 |
+| `slots.scene_relation` | 主体+环境同框时必填；色彩/质感/光线/道具呼应至少一项 + 人景主次占比 + 空间层次 | 观感项须用户确认或经具象候选选中，禁止「场景标配」脑补；人物外观四子项（穿搭/发型发色/身材体型/状态神情）写入 `intent.anchors[].attributes`，同一锚点槽内一次结构化追问，不按子项追加次数；见 `prompt-quality-rules.md` §3.14 |
+| `slots.visual_params` | 点名参数或效果词时必填；视角/焦段 + 光位/光比/色温 + 色彩档 + 景深/画幅 + 组合逻辑 | 参数→效果表见 `visual-parameters.md`；效果词走候选批次、不自行拍板；互斥表按该文件 §4 检查，冲突给 A/B、默认维持用户要求；见 `prompt-quality-rules.md` §3.15 |
 | `slots.mood` | 触发式；情绪词 + 光/色/构图落点 | 用户提到情绪词时必须具体化，不得原样塞进 Prompt |
 | `slots.exclusions` | 数组，显式排除项 | 用户「不要/别出现」原样登记，直接进反向词 |
 | `slots.*.confirmed` | true / false | 只有用户确认或「直接出」才置 true |
@@ -127,10 +138,11 @@
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
 | 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
-| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
+| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`、`intent.anchors`（逐字拆出全部用户点名锚点）**，再抽槽位；海报按用途表补 `source: purpose` 项 |
 | `CLARIFY` 第一问拿到效果 | 写 `intent.desired_effect`（用户亲口，不得是 Agent 反推）；形容词/风格名不算，继续追问到可感知成效 |
+| 用户答完人物锚点 / 背景的结构化清单 | 写 `intent.anchors[].attributes`（`hair` / `body_type` / `clothing` / `state` 等）与 `slots.scene_relation`（呼应 / 占比 / 层次）；同一槽内一次追问不按子项计数，用户答不出的子项才单独走候选批次并写回 `candidate_history` |
 | 用户贴入现成 Prompt 要求改 / 升级 / 优化 | 原文逐字写 `source_prompt`（含原文反向词则存 `negative_prompt.source_from_user`）→ 从原文抽槽位标 `source: user` → 复述确认基线；**未点名槽位冻结，不追问、不补齐** |
-| 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 逐项对照候选稿：有要素丢失、被替换、被弱化 → 先修正再写回；漂移不得带入下一状态 |
+| 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 与 `intent.anchors` 逐项对照候选稿：有锚点或要素丢失、被替换、被弱化、只留其一 → 先修正再写回；漂移不得带入下一状态 |
 | 用户明确改变核心目的 | 更新 `intent.verbatim` 并重算 `essentials`（旧项保留在 `design.md` 变更记录）；未经明确确认，任何「换风格/加元素」都不改写意图锚 |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
 | 用户说「出 3 张 / 来 4 张 / 一组」或生成阶段指定张数 | 写 `image_count`；含糊时先问一句「要几张？」再写。N≥2 时各图姿态/动作/表情按 `prompt-quality-rules.md` §3.11 逐张推导，差异场景依据写进 `design.md`，不把同一条 Prompt 复用 N 次 |
@@ -178,10 +190,12 @@
 
 ## 6. 完成标准（DELIVER 的出口条件）
 
-1. `prompt.txt` 与对话中交付的正向 Prompt 及反向段逐字一致；`intent.essentials` 每一项均能在正向 Prompt 或中文明细中找到对应，无漂移。
+1. `prompt.txt` 与对话中交付的正向 Prompt 及反向段逐字一致；`intent.essentials` 每一项均能在正向 Prompt 或中文明细中找到对应，无漂移；`intent.anchors` 每个锚点在明细中各占一行「锚点·<name>」且有具体属性，`anchor_relation` 已定。
 2. `session.json` 中 `conflicts` 为空，`status` 为 `DELIVER` 或 `IDLE`。
 3. `negative_prompt.consistent_with` 等于当前正向版本；反向词已按平台形态输出。
 4. 所有 `assumptions` 与反向词来源在中文参数明细中可见。
 5. `intent.desired_effect` 非空且来自用户；本域必填槽位已逐项问完（或用户喊停/到顶并已确认接受缺项）；`compose_confirmation.restated_ok` 为 true 且 `answer` 为明确同意；用户只要 Prompt 不要成品同样须过这两步。
 6. N≥2 时 `image_count` 已落盘且等于交付张数；每张有独立正向 Prompt 与配对反向词，姿态/动作/表情未全张一致，差异场景依据已写入 `design.md`。
 7. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。
+8. 主体与环境同框时 `slots.scene_relation` 已确认且明细含「人景呼应」行；人物锚点 `attributes` 含穿搭 / 发型发色 / 身材体型 / 状态神情（或用户明示不需要的注明）。点名参数或效果词时 `slots.visual_params` 已确认、明细含「视觉参数组合」行，组合互斥已按 `visual-parameters.md` §4 检查；效果词对应的参数经候选批次由用户选定，非 Agent 自定。
+9. 自检表逐条列出 1–23 号闸门通过 / 未通过及原因，未通过项已修正后再交付。

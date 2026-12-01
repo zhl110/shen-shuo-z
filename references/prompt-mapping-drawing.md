@@ -2,6 +2,7 @@
 
 > 用户选「感觉」，你翻成「专业词」。
 > 覆盖当前 AI 绘图主流风格，按大类分组。用户在引导模式下选择大类→子类→细化参数。
+> 色彩 / 光影 / 摄影角度的**参数→效果**逐项表与组合互斥见 `visual-parameters.md`；本文件只给大白话到专业词的映射，不重复参数表。
 
 ---
 
@@ -299,6 +300,7 @@
 | 移轴/微缩 | tilt-shift lens, miniature effect, selective focus, toy-like scale |
 
 > 镜头/角度是绘图必填槽位：`景别 + 视角 + 焦段 + 景深` 四项齐全才算具体；用户没说时按主体类型与画面用途补全并登记 `assumptions`。
+> **哪种角度产生什么效果**（冲击力 / 人像好看 / 风景好看）见 `visual-parameters.md` §3；涉及效果词时走候选批次让用户选，Agent 不自行拍板。
 >
 > **中近景/半身/特写的比例锚（§3.12 ①）**：这三类景别身体只露一部分，是比例失调高发区——正向必须写明焦段与透视口径（标准 50mm 自然透视 / 中焦 85mm 压缩），并写「身体比例自然、符合解剖」，不得为填满画面拉长上半身、缩小头部或画长手臂；反向排 `distorted proportions, elongated limbs, oversized head, bad anatomy`。这是具体判据，不是 `perfect anatomy, 8K` 这类空词。
 
@@ -319,6 +321,35 @@
 | 科幻宏大 | epic sci-fi, vast scale, futuristic, grandiose | 体积光/逆光 + 青蓝霓虹 + 超广角/仰视 |
 | 恐怖惊悚 | horror atmosphere, eerie, dark vignette, unsettling | 底光/单侧硬光 + 近黑低饱和 + 封闭框架构图 |
 | 怀旧复古 | nostalgic, vintage, film grain, faded memory | 钨丝暖光 + 褪色低饱和 + 中景/框架构图 |
+
+---
+
+## 人物外观 → 专业词（§3.14 ①）
+
+> 这四组是**人物锚点同一槽位内一次结构化追问**的子项：用户没说就问或经具象候选选中，禁止「典型美女 / 场景标配」脑补；人物皮肤衣物哑光按 §3.8.1，比例与褶皱按 §3.12，不因本表覆盖。
+
+| 子项 | 用户说 | 专业修饰词 |
+|------|--------|-----------|
+| 穿搭 | 休闲 / 通勤 / 正装 / 复古 | `casual knitwear, relaxed fit` / `tailored blazer, business attire` / `formal suit, well-pressed` / `vintage high-waisted skirt`；衣料一律补 `matte fabric`，褶皱只在受力点 2–4 处 |
+| 发型 | 长直 / 短发 / 卷发 / 扎起 | `long straight hair` / `short cropped hair` / `soft waves` / `hair tied back in a low ponytail`；`natural hair sheen, individual strands`，禁 `plastic helmet hair` |
+| 发色 | 黑 / 棕 / 金 / 染发 | `jet black hair` / `chestnut brown hair` / `blonde hair` / `dyed accent streak`；只写用户说过的发色 |
+| 身材体型 | 瘦削 / 匀称 / 结实 / 丰腴 | `slender build` / `average natural build` / `toned athletic build` / `curvy fuller figure`；与「自然比例、无变形」同时写，反向排 `distorted proportions, elongated limbs` |
+| 状态神情 | 放松 / 紧绷 / 慵懒 / 专注 | `relaxed expression, at ease` / `tense jaw, guarded look` / `languid posture, half-lidded eyes` / `focused gaze, slight brow furrow`；情绪词转成光+色+构图落点 |
+
+---
+
+## 人景呼应 → 专业词（§3.14 ②）
+
+> 只取正向已写出的呼应关系取反，不凭空添加环境元素；人物皮肤衣物哑光不因「湿景 / 霓虹」让位。
+
+| 用户说 | 专业修饰词 |
+|--------|-----------|
+| 颜色呼应 | `color echo between subject and environment, analogous palette` / `subject in complementary contrast to background` |
+| 质感呼应 | `matte wool against rough plaster wall` / `smooth product surface against matte wood grain` |
+| 光线落点 | `window light grazing one cheek, matte skin` / `rim light separating subject from background` |
+| 道具连接 | `fingers resting on the cup handle, cup on the table` / `umbrella held by the handle` |
+| 主次占比 | `environmental portrait, subject occupying about one third, background desaturated` / `tight portrait, subject filling two thirds of frame` |
+| 空间层次 | `out-of-focus branches framing the subject in foreground` / `clear foreground-midground-background layering` |
 
 ---
 
