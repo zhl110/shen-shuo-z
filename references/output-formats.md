@@ -4,7 +4,8 @@
 > 通用结构：**正向平台 Prompt → 自动生成的反向提示词 → 中文参数明细 → 下一步动作**。正向 Prompt 分段，中英文分开。
 > 反向提示词是每轮定稿的标配交付物，不是可选项；平台不支持负向字段时给「排除项 + 正向等价改写」。
 > 绘图域中文明细必须含「镜头角度」与「情绪」两项；镜头角度＝景别+视角+焦段+景深，情绪＝光+色+构图的组合，不得空着或写「有氛围」。
-> 主体/主视觉段必须含动作谓语（动态写起势→进行→余势）或明确静态呈现状态（悬浮角度+朝向+光线扫过），不得只堆名词；海报明细附「意图锚」行，自检表列 1–14。
+> 主体/主视觉段必须含动作谓语（动态写起势→进行→余势）或明确静态呈现状态（悬浮角度+朝向+光线扫过），不得只堆名词；海报明细附「意图锚」行，自检表列 1–16。
+> 以下模板只在 `CONFIRM` 已获用户明确同意后使用：出稿前须逐字问过「现在基本信息我都已经掌握了，是否需要出最终的 Prompt？」，未答或要求补问时不得套用模板输出。
 > **交付止于 Prompt**：以下模板输出完即停止，不生成成品。文末「下一步」只是给用户的选择提示，由用户决定并执行；Agent 不得把其中「生成」当作默认动作，也不得在用户未明确说「生成/出图/照这个做」时调用任何生成工具。
 
 ---
@@ -229,9 +230,9 @@ Steps: 30, CFG scale: 7, Sampler: DPM++ 2M Karras, Size: 768x1344
 Front-facing product hero shot, isolated on clean background...（正面实物图 / 场景图 / 局部特写，按用户指定）
 动作/呈现状态：静态写 15° floating tilt, facing upper-left, 45° side light sweeping across the edge；运动主体写起势→击球→余势的动作过程，不得只写「产品居中」
 
-【标题文案 · 预留区域】
-Clear empty space reserved in the upper third for headline, left-aligned, no generated text...
-（用户给了文字则逐字列出并写清位置/对齐/层级；没给就写留白，文字后期排版）
+【标题文案】
+Headline "XXXX" integrated into the upper third, left-aligned, clear hierarchy...（按用户文案逐字写进 Prompt，让模型拼进完整画面）
+（用户没给文案就追问；用户说「按主题你来拟」则自拟后写入。只有用户明确选后期排版时才改成 clear empty space reserved for headline）
 
 【信息层级】
 Product as single focal point, headline as secondary layer, date and logo as supporting elements...
@@ -256,13 +257,13 @@ Vertical 3:4 social poster, safe margin for text overlay（按社媒/网页/印�
 
 🚫 反向提示词（自动生成 · 按平台形态）
 --no illegible text, misspelled words, distorted product shape, deformed logo, cluttered layout, overlapping elements, no clear focal point, low contrast
-（用户没要文字时才加 text, letters, typography；用户要文字时只排质量缺陷，不排 text）
+（A 用户要文字、模型生成：只排 illegible text 等质量缺陷，绝不排 text；B 用户明确选后期排版：可排 text, letters, typography；用户明确不要文字：整表构件排除）
 
 ────────────────────────
 
 📝 参数明细（中文）：
   主视觉与产品呈现: 正面透明底实物图，产品居中，15° 悬浮仰角朝向画面左上，45° 侧光沿边框扫过
-  标题文案: 未定，上三分之一预留留白，后期排版
+  标题文案: 用户文案逐字写进 Prompt，模型一起生成；平台文字风险已提示，用户选 A（画面完整优先）
   信息层级: 产品为第一焦点 > 标题 > 日期/logo
   版式构图: 左对齐网格，大量留白 >40%，自上而下动线
   字体气质: 无衬线现代，粗字重，紧字距
@@ -276,13 +277,13 @@ Vertical 3:4 social poster, safe margin for text overlay（按社媒/网页/印�
   意图锚: 品牌宣传 / 扬声器产品 / 展会侧墙远距可读（user, purpose）；本轮漂移检查：逐项通过
 
 自检结果：
-  1 冲突已清空 ✓ ｜ 2 用户值未覆盖 ✓ ｜ … ｜ 11 继承已确认 ✓ ｜ 12 海报槽位齐全 ✓ ｜ 13 意图锚一致 ✓ ｜ 14 动作锚成立 ✓
-  （逐条列出 1–14，未通过项写一句原因；不得只写「已通过自检」）
+  1 冲突已清空 ✓ ｜ 2 用户值未覆盖 ✓ ｜ … ｜ 11 继承已确认 ✓ ｜ 12 海报槽位齐全 ✓ ｜ 13 意图锚一致 ✓ ｜ 14 动作锚成立 ✓ ｜ 15 必填问完 ✓ ｜ 16 出稿前确认 ✓
+  （逐条列出 1–16，未通过项写一句原因；不得只写「已通过自检」）
 
 下一步？（由你决定，我在这等你） → ① 微调版式/文案  ② 换平台  ③ 就按这个生成  ④ 存档
 ```
 
-> 海报文字默认按预留区域处理；只有用户明确要求且平台确认可生成文字时才尝试直接生成。
+> 海报文字默认按用户文案写进 Prompt，让模型把文字拼进完整画面。平台生成文字可能乱码只作风险提示并给 A/B 选项，由用户决定；用户没选时维持 A，不得在背后默默改成留白或砍掉文字。
 
 ---
 

@@ -53,6 +53,12 @@
     "exclusions": {"value": ["文字", "水印"], "source": "user", "confirmed": true}
   },
   "open_questions": ["光从哪里来？"],
+  "compose_confirmation": {
+    "asked": true,
+    "missing_at_ask": [],
+    "answer": "出吧",
+    "answered_at": "2026-12-01T10:02:00+08:00"
+  },
   "candidate_history": {
     "style": ["赛博朋克", "蒸汽朋克", "赛博霓虹光"],
     "版式构图": ["居中对称", "左对齐网格", "杂志式非对称"]
@@ -82,7 +88,11 @@
 | `domain` | `drawing` / `video` / `web` / `copy` | 判不出时填 `unknown` 并追问一次 |
 | `mode` | `fast` / `guided` / `iterate` | 由入口策略判定 |
 | `platform` | 平台标识或 `unknown` | 用户没说时先问，不默认编造 |
-| `status` | 状态机 10 个状态之一 | 每次状态迁移必须写回；含 `NEGATIVE` |
+| `status` | 状态机 11 个状态之一 | 每次状态迁移必须写回；含 `CONFIRM`、`NEGATIVE` |
+| `compose_confirmation.asked` | true / false | 是否已逐字问出「现在基本信息我都已经掌握了，是否需要出最终的 Prompt？」 |
+| `compose_confirmation.missing_at_ask` | 数组 | 询问时仍未问到的必填项；用户喊停/12 问到顶时必填，正常问完为空 |
+| `compose_confirmation.answer` | 字符串 / null | 用户对确认句的回答；null 或含糊回答时禁止进入 `COMPOSE`，只有明确同意（是/出吧/可以出/就按这个出）才放行 |
+| `compose_confirmation.answered_at` | ISO 时间 / null | 用户回答时间；迭代预授权「改完直接出」也要写入 |
 | `intent.verbatim` | 字符串，用户原始意图的逐字记录 | 在 `CAPTURE` 由用户原话写入，不润色、不缩写；迭代默认冻结，只有用户明确改变目的才更新，并在 `design.md` 留「原意图→新意图」记录 |
 | `intent.essentials` | 数组，每项 `{value, source}` | 不可丢失的要素；`source: user` 来自用户原话，`source: purpose` 来自海报「用途→不可丢要素」表；每轮 `COMPOSE`/`ITERATE` 后逐项对照，丢失或被弱化即判漂移并修正 |
 | `slots.*.source` | `user` / `inferred` / `default` / `archive` | `user` 值不可被补全覆盖；`archive` 表示经用户点名确认后从存档继承，须在中文明细标注来源 |
@@ -107,10 +117,13 @@
 | 触发 | 立即动作 |
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
+| 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
 | `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）与 `intent.essentials`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
 | 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 逐项对照候选稿：有要素丢失、被替换、被弱化 → 先修正再写回；漂移不得带入下一状态 |
 | 用户明确改变核心目的 | 更新 `intent.verbatim` 并重算 `essentials`（旧项保留在 `design.md` 变更记录）；未经明确确认，任何「换风格/加元素」都不改写意图锚 |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
+| 必填槽位全部问完 / 用户喊停 / 12 问到顶 | 核对必填清单 → 有缺项先列出 → 逐字问「现在基本信息我都已经掌握了，是否需要出最终的 Prompt？」→ 写 `compose_confirmation.asked`、`missing_at_ask`，置 `status: CONFIRM` |
+| 用户在 `CONFIRM` 明确同意出稿 | 写 `compose_confirmation.answer` 与 `answered_at` → 才允许进入 `COMPOSE`；未答/答非所问/要求补问则回 `CLARIFY` 或保持等待，**不得写正向 Prompt** |
 | 向用户给出一批候选 | 把这批候选名写入 `candidate_history[槽位名]`（去重）→ 写回 session.json |
 | 用户说「换一批 / 都不行 / 再来几组」 | 读 `candidate_history` → 排除已展示项取下一批 → 新批次写回 history；同一槽位满 3 批转开放式追问 |
 | 用户点名某个候选 | 写 `slots.<槽位>.value` 并置 `confirmed: true` → `design.md` 记「第 N 批选定」→ 写回；停止向该槽位出候选 |
@@ -137,7 +150,11 @@
 
 ## 5. 恢复与迭代
 
-- 新会话开始：先扫 `.shen-shuo/profiles/` 中同 `domain` 且 `favorite: true` 的档案；有匹配时最多给 1–2 个候选并问「要用哪个？还是新建？」——**在用户点名之前，不把任何存档的风格、素材、实物图写入本轮 slots 或 Prompt**。
+> **默认新建（fresh-by-default）**：同一个文件夹里存在历史会话，只说明「这里做过」，**不是本次续用的授权**。每次启动默认新建会话目录（`YYYY-MM-DD_关键词`），从用户本轮原话从头抽槽位；历史 `session.json` 与 `profiles/` 的槽位值在用户显式点名前都不进入本次 `slots`。
+
+- **显式沿用才算沿用**：用户说「用上一次 / 沿用上次 / 接着上次来 / 跟上次一样 / 改上次那个」才算点名；检测到历史会话最多问一句「检测到上次方案，要沿用吗？不说就从头来」——用户没提、答非所问、说「不用 / 重新来」或直接给新需求，一律新建。**把「问过」当成「默认沿用」视为违规。**
+- **未生成图片的历史不算待续**：上次只交付了 Prompt、没有生成成品，是已完成的交付（Prompt 即终点），不是未完成任务；不得据此自动恢复，也不得主动问「要不要继续上次」。
+- 新会话开始：先扫 `.shen-shuo/profiles/` 中同 `domain` 且 `favorite: true` 的档案；有匹配时最多给 1–2 个候选并问「要用哪个？还是新建？」——**用户未明确点名（含未回答）就新建，不把任何存档的风格、素材、实物图写入本轮 slots 或 Prompt**。
 - **继承必须显式确认**：用户点名某个存档后，才把该存档的槽位值载入；载入项标记 `source: archive` 并在中文明细标注来源。风格与素材分开确认：用户只点名风格时，素材（实物图、产品图、参考图）仍须本轮重新指定或单独确认，不得顺带沿用。
 - 用户说「跟上次一样但换 XX」：先给出匹配存档让用户确认是哪一个；确认后加载其 `negative_prompt`，只替换被点名槽位，其余原样保留；正向变化后重算反向词。
 - 用户说「回退」：从 `output/variations/` 或 `design.md` 变更记录恢复上一版，正反向成对恢复并写回三份文件；这属于用户明确点名，视为已确认。
@@ -152,5 +169,5 @@
 2. `session.json` 中 `conflicts` 为空，`status` 为 `DELIVER` 或 `IDLE`。
 3. `negative_prompt.consistent_with` 等于当前正向版本；反向词已按平台形态输出。
 4. 所有 `assumptions` 与反向词来源在中文参数明细中可见。
-5. 用户已确认、明确喊停，或明确只要 Prompt 不要成品。
+5. 本域必填槽位已逐项问完（或用户喊停/到顶并已确认接受缺项），且 `compose_confirmation.answer` 为明确同意；用户只要 Prompt 不要成品同样须过此确认。
 6. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。

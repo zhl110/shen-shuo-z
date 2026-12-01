@@ -29,13 +29,15 @@
 ### 2.2 标题文案
 
 - **定义**：主标题、副标题、口号的**逐字内容**。
-- **判据**：用户没给文字时不得编造；「标题写点吸引人的」不算可编译。
-- **分支**：
-  - 用户给了文字 → 原样进入明细；Prompt 中写清预留区域的位置、对齐与大小层级，是否让模型直接生成文字按 2.2.1 判定。
-  - 用户没给 → 追问；用户坚持不提供 → 登记 `assumptions`「文字层留白，由后期排版」，Prompt 中写 `clear empty space reserved for headline`，禁止模型自造文字。
-- **2.2.1 文字生成能力**：MJ / SD / FLUX / 可灵 / 即梦生成的文字经常乱码；默认把文字当**预留区域**处理，不强行让模型拼字。只有用户明确要求且平台确认支持时才尝试生成，并在反向词加 `illegible text, misspelled words, garbled letters`。
-- **追问**：「标题用哪几个字？主标题、副标题分别是什么？如果还没定，我按留白排版处理，文字你后期加。」
-- **专业词**：`reserved headline space`, `clear typography zone`, `headline hierarchy`, `text-safe area`, `headline alignment`, `type scale contrast`
+- **判据**：用户没给文字时追问，不得擅自编造；用户说「按主题你来拟 / 你决定」视为授权，可自拟后写进 Prompt。「标题写点吸引人的」不算可编译。
+- **默认：文字进入画面**。用户要文字时把文案原样写进 Prompt，让模型结合画面整体理解把文字拼进最终画面。Skill 不禁止模型生成文字，也不因「可能乱码」预先把文字改成留白。
+- **2.2.1 平台文字风险与用户选择**：MJ / SD / FLUX / 可灵 / 即梦生成的中文文字确实可能乱码。这是**风险提示，不是删除理由**：
+  - 出稿前在中文明细提示「该平台生成文字可能乱码」，并给两个选项：**A 让模型直接生成文字**（画面完整，字形可能不准）；**B 预留文字区域、后期排版**（文字准确，画面留白）。**默认按用户原始要求走 A**；只有用户明确选 B 才改成留白方案。
+  - 用户没回应风险提示时，不擅自改方案、不默默咔掉文字，维持 A，或在 `CONFIRM` 阶段再问一次。
+  - 用户明确选 B 时，Prompt 写 `clear empty space reserved for headline`，明细标注「文字后期排版」。
+  - 只有用户明确说「不要文字 / 纯画面」时，才把文字整表构件记为显式排除项。
+- **追问**：「标题用哪几个字？主标题、副标题分别是什么？还没定也可以说『按主题你来拟』，我写进 Prompt 让模型一起出。」
+- **专业词**：`headline hierarchy`, `text-safe area`, `headline alignment`, `type scale contrast`, `integrated typography`, `lettering in scene`, `on-image headline`；`reserved headline space` 仅用户选后期排版时使用。
 - **构件清单**：正文、CTA、时间地点、logo、二维码、版权行等见 §2.9。
 
 ### 2.3 信息层级
