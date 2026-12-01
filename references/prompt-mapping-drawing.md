@@ -302,7 +302,7 @@
 > 镜头/角度是绘图必填槽位：`景别 + 视角 + 焦段 + 景深` 四项齐全才算具体；用户没说时按主体类型与画面用途补全并登记 `assumptions`。
 > **哪种角度产生什么效果**（冲击力 / 人像好看 / 风景好看）见 `visual-parameters.md` §3；涉及效果词时走候选批次让用户选，Agent 不自行拍板。
 >
-> **中近景/半身/特写的比例锚（§3.12 ①）**：这三类景别身体只露一部分，是比例失调高发区——正向必须写明焦段与透视口径（标准 50mm 自然透视 / 中焦 85mm 压缩），并写「身体比例自然、符合解剖」，不得为填满画面拉长上半身、缩小头部或画长手臂；反向排 `distorted proportions, elongated limbs, oversized head, bad anatomy`。这是具体判据，不是 `perfect anatomy, 8K` 这类空词。
+> **中近景/半身/特写的比例锚（§3.12 ①）**：这三类景别身体只露一部分，是比例失调高发区——正向必须写明焦段与透视口径（标准 50mm 自然透视 / 中焦 85mm 压缩），并写「身体比例自然、符合解剖」，不得为填满画面拉长上半身、缩小头部或画长手臂；反向排 `distorted proportions, disjointed joints, uneven leg length, oversized head, bad anatomy`。**`elongated limbs` 只排关节错位的解剖失真；用户选中 8/9 头身与三七分长腿档时禁排该词，改排畸形崩点并补关节锚（§3.18）**。这是具体判据，不是 `perfect anatomy, 8K` 这类空词。
 
 ---
 
@@ -326,15 +326,21 @@
 
 ## 人物外观 → 专业词（§3.14 ①）
 
-> 这四组是**人物锚点同一槽位内一次结构化追问**的子项：用户没说就问或经具象候选选中，禁止「典型美女 / 场景标配」脑补；人物皮肤衣物哑光按 §3.8.1，比例与褶皱按 §3.12，不因本表覆盖。
+> 这几组是**人物锚点同一槽位内一次结构化追问**的子项：用户没说就问或经具象候选选中，禁止「典型美女 / 场景标配 / 通用网红脸」脑补；人物皮肤衣物哑光按 §3.8.1，皮肤纹理与年龄档按 §3.8.2，脸型 / 痣 / 辨识度按 §3.16（`beauty-details.md` 为候选素材库、不替用户裁决审美），比例与褶皱按 §3.12、身材三轴（胖瘦 / 体型 / 头身比与腰线）按 §3.18 与 `body-proportions.md`，不因本表覆盖。
 
 | 子项 | 用户说 | 专业修饰词 |
 |------|--------|-----------|
 | 穿搭 | 休闲 / 通勤 / 正装 / 复古 | `casual knitwear, relaxed fit` / `tailored blazer, business attire` / `formal suit, well-pressed` / `vintage high-waisted skirt`；衣料一律补 `matte fabric`，褶皱只在受力点 2–4 处 |
 | 发型 | 长直 / 短发 / 卷发 / 扎起 | `long straight hair` / `short cropped hair` / `soft waves` / `hair tied back in a low ponytail`；`natural hair sheen, individual strands`，禁 `plastic helmet hair` |
 | 发色 | 黑 / 棕 / 金 / 染发 | `jet black hair` / `chestnut brown hair` / `blonde hair` / `dyed accent streak`；只写用户说过的发色 |
-| 身材体型 | 瘦削 / 匀称 / 结实 / 丰腴 | `slender build` / `average natural build` / `toned athletic build` / `curvy fuller figure`；与「自然比例、无变形」同时写，反向排 `distorted proportions, elongated limbs` |
+| **身材·A 胖瘦量级** | 瘦削 / 匀称 / 结实 / 丰腴 | `slender build` / `average natural build` / `toned athletic build` / `curvy fuller figure`；只写这一轴会生成普通身材，必须再填 B/C 两轴（§3.18） |
+| **身材·B 体型分布** | S 型沙漏 / 漏斗 / 梨 / 苹果 / 矩形 H / 倒三角 V | `hourglass figure, defined narrow waist, balanced shoulders and hips` / `inverted hourglass silhouette, full bust tapering to narrow waist` / `pear-shaped figure, narrow shoulders, fuller hips and thighs` / `apple-shaped figure, rounded midsection, slimmer limbs` / `straight athletic build, minimal waist definition` / `inverted triangle build, broad shoulders, narrower hips`；无优劣，用户选；梨型须同时写长腿档防腿粗短。详见 `body-proportions.md` §3 |
+| **身材·C 身材比例** | 写实 7 头身·五五 / 时尚 8 头身·四六 / 超模 9 头身·三七 / 风格化 ≥9.5 | `7-head-tall natural proportions, waist at mid-height` / `8-head-tall fashion proportions, slightly raised waistline` / `9-head-tall runway proportions, high waistline, long legs starting high on the torso` / `stylized elongated silhouette`（**写实禁用**）；**每档都补 `natural joint placement, anatomically coherent limbs`**；长腿档反向排 `short legs, low waistline, stubby legs`、**禁排 `elongated limbs`**；写实档禁排 `short legs`；见 §3.18 与 `body-proportions.md` §2/§4 |
 | 状态神情 | 放松 / 紧绷 / 慵懒 / 专注 | `relaxed expression, at ease` / `tense jaw, guarded look` / `languid posture, half-lidded eyes` / `focused gaze, slight brow furrow`；情绪词转成光+色+构图落点 |
+| **年龄档 / 皮肤质感** | 青年（默认候选）/ 中年 / 中老年；光滑细腻 / 自然纹理 / 岁月质感 | 青年：`smooth youthful skin, fine natural texture, even skin tone, matte, subtle natural pores`，反向排 `weathered skin, bulging veins, age spots, liver spots, excessive moles, deep wrinkles`（**不排 `natural skin texture, subtle pores`**）；痣 1–2 颗、无斑、青筋极轻微或不写。中年：`natural mature skin texture, fine expression lines, matte`；中老年：`age-appropriate natural wrinkles and texture, matte`。「水嫩 / 光滑」走 `smooth supple matte skin` 仍是零镜面，只有明确「水光肌」才走 §3.8.1 A/B。见 §3.8.2 |
+| **脸型 / 骨相** | 鹅蛋 / 瓜子 / 方 / 圆 / 长 / 菱形 | `oval face, soft balanced proportions` / `heart-shaped face, tapered chin` / `square jaw, defined jawline` / `round face, full cheeks` / `long oval face, straight jawline` / `diamond face, high cheekbones`；**写具体脸型+骨相，禁 `beautiful face / perfect face`**；过 §3.12 ① 自然比例。无优劣排序，由用户选。见 §3.16 |
+| **痣（位置+大小+颜色+数量）** | 眼尾泪痣 / 眉中 / 鼻翼 / 颧骨 / 唇缘（高风险） | 眼尾：`a single tiny dark brown mole below the outer eye corner, tear mole`（点睛）；眉中：`a small mole hidden within the eyebrow`；鼻翼：`one tiny mole beside the nostril, subtle`；颧骨：`a small mole high on the cheekbone`；**唇缘大痣默认不写**，用户点名才写 `a small deliberate beauty mark above the upper lip` 并注明 character look。反向只对已写痣排 `mole misplaced, enlarged mole, smudged mole`；痣数守 §3.8.2 年龄档预算。详见 `beauty-details.md` |
+| **辨识度维度** | 骨相 / 眼型眼距 / 鼻 / 唇 / 面部留白 / 记忆点 | `defined jawline, high cheekbones` / `monolid eyes, wide-set eyes` / `straight narrow nose` / `thin upper lip with defined cupid's bow` / `spaced features, open face` / `slight natural asymmetry`；「模特脸/高级脸」至少落 2 项且经候选选中，**禁通用网红脸**；可描述客观特征，不复刻真人身份姓名。见 §3.16 |
 
 ---
 
