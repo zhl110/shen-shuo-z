@@ -36,6 +36,14 @@
   "mode": "guided",
   "platform": "midjourney",
   "status": "NEGATIVE",
+  "intent": {
+    "verbatim": "品牌宣传海报，主推我们的扬声器，用于展会侧墙",
+    "essentials": [
+      {"value": "品牌宣传（非纯艺术画面）", "source": "user"},
+      {"value": "扬声器产品", "source": "user"},
+      {"value": "展会侧墙投放", "source": "user"}
+    ]
+  },
   "slots": {
     "subject": {"value": "年轻女性，侧躺，凝视镜头", "source": "user", "confirmed": true},
     "style": {"value": "写实摄影", "source": "user", "confirmed": true},
@@ -74,7 +82,9 @@
 | `domain` | `drawing` / `video` / `web` / `copy` | 判不出时填 `unknown` 并追问一次 |
 | `mode` | `fast` / `guided` / `iterate` | 由入口策略判定 |
 | `platform` | 平台标识或 `unknown` | 用户没说时先问，不默认编造 |
-| `status` | 状态机 9 个状态之一 | 每次状态迁移必须写回；含 `NEGATIVE` |
+| `status` | 状态机 10 个状态之一 | 每次状态迁移必须写回；含 `NEGATIVE` |
+| `intent.verbatim` | 字符串，用户原始意图的逐字记录 | 在 `CAPTURE` 由用户原话写入，不润色、不缩写；迭代默认冻结，只有用户明确改变目的才更新，并在 `design.md` 留「原意图→新意图」记录 |
+| `intent.essentials` | 数组，每项 `{value, source}` | 不可丢失的要素；`source: user` 来自用户原话，`source: purpose` 来自海报「用途→不可丢要素」表；每轮 `COMPOSE`/`ITERATE` 后逐项对照，丢失或被弱化即判漂移并修正 |
 | `slots.*.source` | `user` / `inferred` / `default` / `archive` | `user` 值不可被补全覆盖；`archive` 表示经用户点名确认后从存档继承，须在中文明细标注来源 |
 | `slots.*.spec_class`（可选） | `constant` / `increment` / `exclusion` | 仅分段产物使用：整篇成立→`constant`，只作用某段→`increment`，不希望出现→`exclusion`；单段产物不填 |
 | `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions` |
@@ -97,6 +107,9 @@
 | 触发 | 立即动作 |
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
+| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）与 `intent.essentials`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
+| 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 逐项对照候选稿：有要素丢失、被替换、被弱化 → 先修正再写回；漂移不得带入下一状态 |
+| 用户明确改变核心目的 | 更新 `intent.verbatim` 并重算 `essentials`（旧项保留在 `design.md` 变更记录）；未经明确确认，任何「换风格/加元素」都不改写意图锚 |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
 | 向用户给出一批候选 | 把这批候选名写入 `candidate_history[槽位名]`（去重）→ 写回 session.json |
 | 用户说「换一批 / 都不行 / 再来几组」 | 读 `candidate_history` → 排除已展示项取下一批 → 新批次写回 history；同一槽位满 3 批转开放式追问 |
@@ -135,7 +148,7 @@
 
 ## 6. 完成标准（DELIVER 的出口条件）
 
-1. `prompt.txt` 与对话中交付的正向 Prompt 及反向段逐字一致。
+1. `prompt.txt` 与对话中交付的正向 Prompt 及反向段逐字一致；`intent.essentials` 每一项均能在正向 Prompt 或中文明细中找到对应，无漂移。
 2. `session.json` 中 `conflicts` 为空，`status` 为 `DELIVER` 或 `IDLE`。
 3. `negative_prompt.consistent_with` 等于当前正向版本；反向词已按平台形态输出。
 4. 所有 `assumptions` 与反向词来源在中文参数明细中可见。
