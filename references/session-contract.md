@@ -98,6 +98,7 @@
 | `compose_confirmation.missing_at_ask` | 数组 | 询问时仍未问到的必填项；用户喊停/12 问到顶时必填，正常问完为空 |
 | `compose_confirmation.answer` | 字符串 / null | 用户对确认句的回答；null 或含糊回答时禁止进入 `COMPOSE`，只有明确同意（是/出吧/可以出/就按这个出）才放行 |
 | `compose_confirmation.answered_at` | ISO 时间 / null | 用户回答时间；迭代预授权「改完直接出」也要写入 |
+| `source_prompt` | 字符串 / null | 仅外部导入迭代使用：用户贴入的现成 Prompt 逐字保存，不润色、不重排；原文自带的反向词逐字存入 `negative_prompt.source_from_user` 作为重算起点；未点名槽位从此处原样保留 |
 | `intent.verbatim` | 字符串，用户原始意图的逐字记录 | 在 `CAPTURE` 由用户原话写入，不润色、不缩写；迭代默认冻结，只有用户明确改变目的才更新，并在 `design.md` 留「原意图→新意图」记录 |
 | `intent.essentials` | 数组，每项 `{value, source}` | 不可丢失的要素；`source: user` 来自用户原话，`source: purpose` 来自海报「用途→不可丢要素」表；每轮 `COMPOSE`/`ITERATE` 后逐项对照，丢失或被弱化即判漂移并修正 |
 | `intent.desired_effect` | 字符串 / null | 用户亲口说出的最终效果（给谁看 / 看完要做什么或感受到什么）；`CAPTURE` 时置 null，`CLARIFY` 第一问问出后写入；形容词或风格名不算答出；为 null 时禁止进入 `CONFIRM` 获准出稿 |
@@ -128,6 +129,7 @@
 | 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
 | `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
 | `CLARIFY` 第一问拿到效果 | 写 `intent.desired_effect`（用户亲口，不得是 Agent 反推）；形容词/风格名不算，继续追问到可感知成效 |
+| 用户贴入现成 Prompt 要求改 / 升级 / 优化 | 原文逐字写 `source_prompt`（含原文反向词则存 `negative_prompt.source_from_user`）→ 从原文抽槽位标 `source: user` → 复述确认基线；**未点名槽位冻结，不追问、不补齐** |
 | 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 逐项对照候选稿：有要素丢失、被替换、被弱化 → 先修正再写回；漂移不得带入下一状态 |
 | 用户明确改变核心目的 | 更新 `intent.verbatim` 并重算 `essentials`（旧项保留在 `design.md` 变更记录）；未经明确确认，任何「换风格/加元素」都不改写意图锚 |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
@@ -169,6 +171,7 @@
 - 用户说「跟上次一样但换 XX」：先给出匹配存档让用户确认是哪一个；确认后加载其 `negative_prompt`，只替换被点名槽位，其余原样保留；正向变化后重算反向词。
 - 用户说「回退」：从 `output/variations/` 或 `design.md` 变更记录恢复上一版，正反向成对恢复并写回三份文件；这属于用户明确点名，视为已确认。
 - 迭代只解冻目标槽位；其他槽位 `confirmed: true` 的保持冻结。
+- 外部 Prompt 导入迭代：贴入的是别处生成的 Prompt（非本 Skill 存档）时，`source_prompt` 逐字落盘；复述确认基线后只解冻点名槽位，未点名处连措辞原样保留，不得当新需求重新编译、不得借「缺项照问」重写冻结项；原文反向词作重算起点，只重算改动项；详见 `SKILL.md` §3.2。
 - 用户长期偏好（如「永远不要水印」）在 `ARCHIVE` 时写入 `profiles/*.json.exclusion_preferences`，后续会话默认带入反向词——偏好类排除项属长期约定，不受「未点名不继承」限制；风格与素材不受此豁免。
 
 ---
