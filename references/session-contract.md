@@ -42,7 +42,8 @@
       {"value": "品牌宣传（非纯艺术画面）", "source": "user"},
       {"value": "扬声器产品", "source": "user"},
       {"value": "展会侧墙投放", "source": "user"}
-    ]
+    ],
+    "desired_effect": "让展会现场走过的人远远就能认出是我们的扬声器，觉得这个品牌专业、值得停下来看；来源：用户确认"
   },
   "slots": {
     "subject": {"value": "年轻女性，侧躺，凝视镜头", "source": "user", "confirmed": true},
@@ -54,6 +55,8 @@
   },
   "open_questions": ["光从哪里来？"],
   "compose_confirmation": {
+    "restated": "我理解你想要的是：让展会走过的人远远认出我们的扬声器、觉得品牌专业值得驻足；关键要求是品牌+产品+侧墙投放，对吗？",
+    "restated_ok": true,
     "asked": true,
     "missing_at_ask": [],
     "answer": "出吧",
@@ -95,13 +98,16 @@
 | `compose_confirmation.answered_at` | ISO 时间 / null | 用户回答时间；迭代预授权「改完直接出」也要写入 |
 | `intent.verbatim` | 字符串，用户原始意图的逐字记录 | 在 `CAPTURE` 由用户原话写入，不润色、不缩写；迭代默认冻结，只有用户明确改变目的才更新，并在 `design.md` 留「原意图→新意图」记录 |
 | `intent.essentials` | 数组，每项 `{value, source}` | 不可丢失的要素；`source: user` 来自用户原话，`source: purpose` 来自海报「用途→不可丢要素」表；每轮 `COMPOSE`/`ITERATE` 后逐项对照，丢失或被弱化即判漂移并修正 |
+| `intent.desired_effect` | 字符串 / null | 用户亲口说出的最终效果（给谁看 / 看完要做什么或感受到什么）；`CAPTURE` 时置 null，`CLARIFY` 第一问问出后写入；形容词或风格名不算答出；为 null 时禁止进入 `CONFIRM` 获准出稿 |
+| `compose_confirmation.restated` | 字符串 / null | 出稿前复述给用户的一句话理解（效果 + 关键要求）；用户认可后 `restated_ok: true`，纠正则回 `CLARIFY` 修正并重述 |
+| `compose_confirmation.restated_ok` | true / false / null | 用户是否认可复述；非 true 时禁止进入 `COMPOSE` |
 | `slots.*.source` | `user` / `inferred` / `default` / `archive` | `user` 值不可被补全覆盖；`archive` 表示经用户点名确认后从存档继承，须在中文明细标注来源 |
 | `slots.*.spec_class`（可选） | `constant` / `increment` / `exclusion` | 仅分段产物使用：整篇成立→`constant`，只作用某段→`increment`，不希望出现→`exclusion`；单段产物不填 |
 | `slots.camera` | 绘图必填；景别+视角+焦段+景深 | 用户没说时按主体与用途补全，登记 `assumptions` |
 | `slots.mood` | 触发式；情绪词 + 光/色/构图落点 | 用户提到情绪词时必须具体化，不得原样塞进 Prompt |
 | `slots.exclusions` | 数组，显式排除项 | 用户「不要/别出现」原样登记，直接进反向词 |
 | `slots.*.confirmed` | true / false | 只有用户确认或「直接出」才置 true |
-| `candidate_history` | 对象，键为槽位名，值为已展示候选名数组 | 候选批次去重依据；换一批前先把当前批次写入并去重累积，下一批必须排除这些项；用户选中后停止向该槽位出候选 |
+| `candidate_history` | 对象，键为槽位名，值为已展示候选名数组 | 候选批次去重依据；每批最多 10 个（可用池不足给实数）、随机不排序、末尾固定「换一批」；换一批前先把当前批次写入并去重累积，下一批必须排除这些项；池子耗尽或满 3 批转开放式追问；用户选中后停止向该槽位出候选 |
 | `conflicts` | 数组 | 非空时禁止进入 DELIVER |
 | `assumptions` | 数组 | 所有补全项必须登记，交付时可见；含反向词自动补全 |
 | `negative_prompt.text` | 字符串 | 本轮反向提示词正文，与 `prompt.txt` 的反向段逐字一致 |
@@ -118,14 +124,15 @@
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
 | 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
-| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）与 `intent.essentials`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
+| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`**，再抽槽位；海报按用途表补 `source: purpose` 项 |
+| `CLARIFY` 第一问拿到效果 | 写 `intent.desired_effect`（用户亲口，不得是 Agent 反推）；形容词/风格名不算，继续追问到可感知成效 |
 | 每轮迭代新稿 / 用户答完一个问题 | 用 `intent.essentials` 逐项对照候选稿：有要素丢失、被替换、被弱化 → 先修正再写回；漂移不得带入下一状态 |
 | 用户明确改变核心目的 | 更新 `intent.verbatim` 并重算 `essentials`（旧项保留在 `design.md` 变更记录）；未经明确确认，任何「换风格/加元素」都不改写意图锚 |
 | 用户确认任一参数 | 更新对应 slot → 写 `prompt.txt` / `design.md` / `session.json` |
-| 必填槽位全部问完 / 用户喊停 / 12 问到顶 | 核对必填清单 → 有缺项先列出 → 逐字问「现在基本信息我都已经掌握了，是否需要出最终的 Prompt？」→ 写 `compose_confirmation.asked`、`missing_at_ask`，置 `status: CONFIRM` |
-| 用户在 `CONFIRM` 明确同意出稿 | 写 `compose_confirmation.answer` 与 `answered_at` → 才允许进入 `COMPOSE`；未答/答非所问/要求补问则回 `CLARIFY` 或保持等待，**不得写正向 Prompt** |
+| 必填槽位全部问完 / 用户喊停 / 12 问到顶 | 核对必填清单与效果锚 → 先复述理解「我理解你想要的是 XX，对吗？」→ 用户认可写 `compose_confirmation.restated`、`restated_ok: true`（纠正则回 CLARIFY）→ 有缺项先列出 → 逐字问「现在基本信息我都已经掌握了，是否需要出最终的 Prompt？」→ 写 `compose_confirmation.asked`、`missing_at_ask`，置 `status: CONFIRM` |
+| 用户在 `CONFIRM` 明确同意出稿 | 写 `compose_confirmation.answer` 与 `answered_at` → 且 `restated_ok` 为 true 才允许进入 `COMPOSE`；复述被纠正、未答/答非所问/要求补问则回 `CLARIFY` 或保持等待，**不得写正向 Prompt** |
 | 向用户给出一批候选 | 把这批候选名写入 `candidate_history[槽位名]`（去重）→ 写回 session.json |
-| 用户说「换一批 / 都不行 / 再来几组」 | 读 `candidate_history` → 排除已展示项取下一批 → 新批次写回 history；同一槽位满 3 批转开放式追问 |
+| 用户说「换一批 / 都不行 / 再来几组」 | 读 `candidate_history` → 排除已展示项重建可用池 → 随机抽最多 10 个（不足给实数）→ 新批次写回 history；池子耗尽或满 3 批转开放式追问 |
 | 用户点名某个候选 | 写 `slots.<槽位>.value` 并置 `confirmed: true` → `design.md` 记「第 N 批选定」→ 写回；停止向该槽位出候选 |
 | 用户说「不要 XX / 去掉 XX」 | 登记到 `slots.exclusions` → 写回 → 后续反向词必须包含该项 |
 | 用户说「改成 XX / 换 XX / 加个 XX」 | 只改目标 slot → 写回 → `design.md` 追加一行变更记录 |
@@ -169,5 +176,5 @@
 2. `session.json` 中 `conflicts` 为空，`status` 为 `DELIVER` 或 `IDLE`。
 3. `negative_prompt.consistent_with` 等于当前正向版本；反向词已按平台形态输出。
 4. 所有 `assumptions` 与反向词来源在中文参数明细中可见。
-5. 本域必填槽位已逐项问完（或用户喊停/到顶并已确认接受缺项），且 `compose_confirmation.answer` 为明确同意；用户只要 Prompt 不要成品同样须过此确认。
+5. `intent.desired_effect` 非空且来自用户；本域必填槽位已逐项问完（或用户喊停/到顶并已确认接受缺项）；`compose_confirmation.restated_ok` 为 true 且 `answer` 为明确同意；用户只要 Prompt 不要成品同样须过这两步。
 6. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。
