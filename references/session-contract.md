@@ -33,6 +33,8 @@
 {
   "session_id": "2026-11-30_暖光猫娘",
   "domain": "drawing",
+  "delivery_form": "image",
+  "web_slots": null,  // web/both 时填；技术栈字段 tech_stack_mode / tech_stack_layers[] / stack_integration 见字段表
   "mode": "guided",
   "platform": "midjourney",
   "image_count": 4,
@@ -118,6 +120,12 @@
 | 字段 | 取值 | 说明 |
 |------|------|------|
 | `domain` | `drawing` / `video` / `web` / `copy` | 判不出时填 `unknown` 并追问一次 |
+| `delivery_form` | `image` / `web` / `both` / null | 最终产物形态。用户明说产物按原话落盘；只给设计风格没说产物先留 null，`CLARIFY` 必问一次「出图片还是做网页，两者都要也行」后才定，不默认图片、不靠「网页封面图」字样猜；未定不得进入后续必填清单，喊停到顶未定列入 `compose_confirmation.missing_at_ask`；见 `prompt-quality-rules.md` §3.24 与 `web-prompt-guide.md` §1 |
+| `web_slots` | 对象 / null | 仅 `delivery_form: web` / `both` 时填：页面类型 / 技术栈方案（前置、先判简繁；复杂页分层后逐层定）/ 视觉风格 / 区块清单 / 交互基调 / 响应式与产出规格各 `{value, source, confirmed}`，逐区块参数与组件按需展开；技术栈方案未定（复杂页含分层未定）不算网页形态问完；`both` 时与图片 slots 并存、设计风格原文作共享常量不改写；纯图片形态填 null |
+| `web_slots.engine_selection_basis` | 对象 / null | 仅 `web` / `both` 填：效果最优首选技术 + 一句「为什么它最能达成该效果」+ `source`（`user` / `candidate` / `agent_recommended` / `user_override`）；按 `web-prompt-guide.md` §3.0 判据表产出、不以轻量 / 好部署 / 成本低 / 写法简单为由降档；复杂页逐层各写一份 basis；用户坚持效果更弱方案时记 `tradeoff` 一句效果代价（复杂页写明哪层不达标）；未定技术时填 null |
+| `web_slots.tech_stack_mode` | `single` / `layered` / null | 仅 `web` / `both` 填：先按效果目标判简繁——简单页（单屏 / 纯文字 / 单一表单 / 只有一类主要效果）`single`；复杂页（多类效果同页共存）默认 `layered`，混合是复杂页最优形态而非兜底；未判填 null，不得进入区块拆解 |
+| `web_slots.tech_stack_layers[]` | 数组 / 空 | 仅 `tech_stack_mode: layered` 填：每层一项 `{layer, effect, engine, basis, source, confirmed, interfaces}`，`layer` 取视觉渲染层 / 版式文字层 / 交互编排层 / 状态数据层或用户自定义，`interfaces` 写与相邻层的通信方式；分层与每层引擎均须用户确认（分层一次一项、逐层一次一层），未确认不写回；`single` 时为空数组 |
+| `web_slots.stack_integration` | 对象 / null | 仅 `layered` 填：叠放层级（z-index / 前后 / 文字层是否独立 DOM）/ 层间通信（自定义事件 / Store / postMessage / CSS 变量）/ 加载顺序与降级 / 性能预算（主推动效 ≤3 类、层数粒子纹理上限）；全部层定完后统一问一次；`single` 时填 null |
 | `mode` | `fast` / `guided` / `iterate` | 由入口策略判定 |
 | `platform` | 平台标识或 `unknown` | 用户没说时先问，不默认编造 |
 | `image_count` | 整数 / null | 用户本轮要一次出几张图；N≥2 时必须等于交付的张数并触发组图差异锚 §3.11，数量含糊时只问一句「要几张？」（数字不走候选批次）；N=1 或单图任务填 1 或 null |
@@ -155,7 +163,7 @@
 | `conflicts` | 数组 | 非空时禁止进入 DELIVER |
 | `assumptions` | 数组 | 所有补全项必须登记，交付时可见；含反向词自动补全 |
 | `negative_prompt.text` | 字符串 | 本轮反向提示词正文，与 `prompt.txt` 的反向段逐字一致 |
-| `negative_prompt.platform_form` | `negative_field` / `suffix` / `unsupported` / `constraint_list` | 决定输出形态 |
+| `negative_prompt.platform_form` | `negative_field` / `suffix` / `unsupported` / `constraint_list` | 决定输出形态；`delivery_form: web` 时为 `constraint_list`（反向约束清单，非模型 Negative Prompt），与图片平台 Negative 词不混用 |
 | `negative_prompt.pasteable` | true / false | 不可粘贴平台必须同时有 `positive_rewrite` |
 | `negative_prompt.sources` | 数组 | 四类来源标记，便于追溯 |
 | `negative_prompt.consistent_with` | 整数 | 对应的正向版本号；正向变更未重算视为未完成 |
@@ -170,7 +178,9 @@
 |------|---------|
 | 新建会话 | 建目录 + 建三份空文件 + 写 `status: IDLE` |
 | 检测到同目录历史会话 / 存档 | 只登记为「可沿用候选」，最多问一句；**不写 `slots`、不建续用态**；只有用户显式说沿用才载入对应 `session.json` 或存档 |
-| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`、`intent.anchors`（逐字拆出全部用户点名锚点）**，再抽槽位；海报按用途表补 `source: purpose` 项 |
+| `CAPTURE` 抽取用户原话 | **先写 `intent.verbatim`（逐字）、`intent.essentials`、`intent.desired_effect: null`、`intent.anchors`（逐字拆出全部用户点名锚点）**，再抽槽位、**写 `delivery_form`（用户明说产物按原话落 `image`/`web`/`both`，没说留 null）**；海报按用途表补 `source: purpose` 项 |
+| `CLARIFY` 判定输出形态 | `delivery_form` 为 null 时先问一次「最后出图片，还是做能渲染的网页？两者都要也行」，写 `delivery_form` 与来源（用户明说 / CLARIFY 确认）；`web`/`both` 建 `web_slots` 并按 `web-prompt-guide.md` §2 逐项追问、技术栈方案前置：先判简繁、复杂页先定分层（一次一项）再逐层定引擎（一次一层）、全部层定完后统一问层间接口；`both` 保留用户设计风格原文作共享常量；未定则列入 `compose_confirmation.missing_at_ask`（§3.24） |
+| `web` 形态技术栈 / 区块 / 动效定稿 | 写 `web_slots.tech_stack_mode` / `web_slots.tech_stack_layers[]` / `web_slots.stack_integration` / `web_slots.blocks` / `web_slots.interaction` / `web_slots.responsive_spec`（`source: user`/`candidate`/`agent_recommended`、`confirmed: true`）；先判简繁，复杂页写 `layered` 并逐层写 `{layer, effect, engine, basis, source, confirmed, interfaces}`（分层一次一项、逐层定引擎一次一层，全部层定完后统一写 `stack_integration`），简单页写 `single` 不写 layers；技术按 `web-prompt-guide.md` §3.0 效果目标→技术判据表给效果最优推荐 + 依据、再走 §3.1 固定 10 候选（当前批次写入 `candidate_history.技术栈方案`），依据写 `web_slots.engine_selection_basis`（复杂页逐层写；用户坚持弱方案记 `tradeoff`，复杂页写明哪层不达标）；用户明示「你定 / 哪个效果好就用哪个」才直接写回，其余须用户确认；区块一次展开一个；反向写 `negative_prompt.platform_form: constraint_list` 与 3–8 项禁用短句 |
 | `CLARIFY` 第一问拿到效果 | 写 `intent.desired_effect`（用户亲口，不得是 Agent 反推）；形容词/风格名不算，继续追问到可感知成效 |
 | 用户答完人物锚点 / 背景的结构化清单 | 写 `intent.anchors[].attributes`（`hair` / `body_type` / `body_shape` / `body_proportion` / `clothing` / `state` / `age_tier` / `skin_texture` 等）、`slots.skin_texture`（年龄档+皮肤词+预算）、`slots.body_proportions`（三轴档位+关节锚+反向边界）与 `slots.scene_relation`（呼应 / 占比 / 层次）；同一槽内一次追问不按子项计数，用户答不出的子项才单独走候选批次并写回 `candidate_history`；**痣不在该追问清单内**——用户点名则照办，未点名由 Agent 按 `beauty-details.md` §1.1 判定时写回 `mole_details`（`source: agent_decision` + `basis`） |
 | 用户点名 / 候选选中人物国别与地域，或明示不限定 | 写 `slots.nationality.value`（国别 / 地域档或 `unspecified`）、`source: user` / `candidate`、`confirmed: true`，并写回 `intent.anchors[].attributes.nationality`；选中后只问一句确认可判据落点，确认后写 `attributes.nationality_features`（数组或字符串）；把当前批次候选名写入 `candidate_history.nationality`。用户喊停 / 12 问到顶仍未定则列入 `compose_confirmation.missing_at_ask`，只有明示不限定才写 `unspecified` 并标 `assumption`，正向与反向均不写族裔词；多图 / 四视图作身份常量逐图一致（§3.23） |
@@ -239,5 +249,6 @@
 6. N≥2 时 `image_count` 已落盘且等于交付张数；每张有独立正向 Prompt 与配对反向词，姿态/动作/表情未全张一致，差异场景依据已写入 `design.md`。
 7. 若生成了成品，成品路径写入 `design.md`，版本快照放入 `output/variations/`。
 8. 主体与环境同框时 `slots.scene_relation` 已确认且明细含「人景呼应」行；人物锚点 `attributes` 含穿搭 / 发型发色 / 身材三轴（胖瘦 / 体型 / 比例）/ 状态神情（或用户明示不需要的注明）。含人物时 `slots.nationality` 已确认、明细含「人物国别与地域特征」行：国别 / 地域经用户点名或固定 10 候选选中、未默认欧美 / 日韩或任何具体地域、风格词未被当国籍、可判据落点经用户确认、喊停或到顶未定已在 `CONFIRM` 列缺项且只有用户明示不限定才写 `unspecified` 并标 `assumption`、反向只取正向已写地域特征且未写用户点名国别的反面、多图身份常量一致（§3.23）；含人物时 `slots.skin_texture` 已确认、明细含「皮肤质感」行，年龄档经用户确认或候选选中（未定档走青年默认并标 `assumption`），正向皮肤词与反向老化崩点按档写全、痣/斑/青筋预算合规。含人物时 `slots.body_proportions` 已确认、明细含「身材比例与体型」行，A 胖瘦 / B 体型 / C 头身比与腰线三轴均经用户点名或候选选中（只写「匀称」不算齐全）、未自行选美或默认拉腿；长腿档正向含关节锚且反向未排 `elongated limbs`，多图 / 四视图比例体型一致。用户提外貌 / 痣 / 脸型 / 模特脸 / 有特色时 `slots.beauty_details` 已确认、明细含「美貌细节」行：脸型与辨识度维度经用户点名或候选选中、模糊审美词已拆成 ≥2 项可判据维度、未生成通用网红脸；**痣用户点名则逐字照办且反向未误排、未点名则 `mole_source: agent_decision` 且 `mole_basis` 非空（含「不点」的依据）、未追问用户、未因「有特色」机械点痣**；痣数未超年龄档预算、多图身份特征一致。含人物时 `slots.accessories` 已确认且明细含「饰品搭配」行：已问戴不戴、未定按 `none` 并标 `assumption` 未默认戴，选戴则品类/款式/材质/光泽经用户点名或候选选中、与衣服/身份/性格/人物特征四轴连读无违和（或已注明刻意反差）、饰品高光只落本体而人物皮肤衣物仍哑光、反向未引正向没写的饰品或人像反光词、默认未超 3 类、多图饰品身份常量一致（§3.19 与 `accessories-guide.md`）。用户提帅哥 / 男生 / 造型 / 妆容 / 怎么配好看 / 你推荐时 `slots.styling` 已确认且明细含「造型搭配」行：候选按 `styling-guide.md` §5 从好看池随机抽满 10 组（§4 难看组合已踢出）、每组附一句依据、正文编号 1–10 + 换一批、未用 4 项上限交互工具承载、Agent 未替用户拍板、用户选中才写回、男女妆容词库按性别气质分列（§3.22 与闸门 31/32）。画面含文案时 `slots.copy_source` 已定（用户提供则 `slots.copy_text` 逐字记录未润色；代写则 `slots.brand_context` 六项齐、`slots.copy_text` 已在 `CONFIRM` 获用户逐字认可）、`slots.copy_strategy` 已确认且明细含「品牌上下文 / 文案来源 / 文案策略」三行，先定载体再按载体写话术与排版、一个载体一个主诉求、无绝对化用语与编造数字（§3.17 与 `copywriting-guide.md`）。点名参数或效果词时 `slots.visual_params` 已确认、明细含「视觉参数组合」行，组合互斥已按 `visual-parameters.md` §4 检查；效果词对应的参数经候选批次由用户选定，非 Agent 自定。
-9. 自检表逐条列出 1–33 号闸门通过 / 未通过及原因，未通过项已修正后再交付；用户未要求生成时第 29、30 条写「不适用（未进入 GENERATE）」；第 31 条核对 `CLARIFY` 每轮只问一个槽位且候选正文编号 1–10 未用 4 项工具承载，第 32 条核对造型推荐有据且难看组合未进池（不涉及人物标不适用），第 33 条核对人物国别 / 地域已显式指定、未默认欧美、风格与国籍分离、反向取反与多图身份常量一致（不含人物标不适用）。
+9. 自检表逐条列出 1–34 号闸门通过 / 未通过及原因，未通过项已修正后再交付；用户未要求生成时第 29、30 条写「不适用（未进入 GENERATE）」；第 31 条核对 `CLARIFY` 每轮只问一个槽位且候选正文编号 1–10 未用 4 项工具承载，第 32 条核对造型推荐有据且难看组合未进池（不涉及人物标不适用），第 33 条核对人物国别 / 地域已显式指定、未默认欧美、风格与国籍分离、反向取反与多图身份常量一致（不含人物标不适用），第 34 条核对输出形态已分流且网页式 Prompt 完整、技术栈按效果最优且复杂页分层组合与层间接口写全（纯图片标不适用）。
+9.1 `delivery_form` 已落盘：`image` / `web` / `both`，用户没说产物时已在 `CLARIFY` 问过一次、未默认图片、未靠「网页封面图」字样猜；`web`/`both` 时 `web_slots` 必填项齐全、技术栈方案前置且经用户点名或固定 10 候选选中、未默认 React/WebGL，**已按 `web-prompt-guide.md` §3.0 给效果最优推荐 + 依据并写 `web_slots.engine_selection_basis`、未以轻量 / 好部署 / 成本低 / 写法简单 / 团队熟悉 / 兼容面广为由降档，用户选了效果更弱方案已给 A/B 且默认建议 A、坚持则写明效果代价**；**简单页 `tech_stack_mode: single`、复杂页多类效果同页共存时 `layered`（未硬用单一引擎、未把混合当兜底），`tech_stack_layers[]` 逐层写全 `{layer, effect, engine, basis, source, confirmed, interfaces}` 且分层一次一项、逐层定引擎一次一层、未一次抛整页清单、未由 Agent 自行分层写回，`stack_integration` 写全叠放 / 通信 / 加载降级 / 性能预算，用户坚持全站单引擎已给 A/B 默认 A 并写明哪层效果不达标（§3.0/§3.2）**；网页式 Prompt 按 `web-prompt-guide.md` §6 输出结构化骨架 + 反向约束清单（`platform_form: constraint_list`）、未混用图片 Negative 词，明细含「输出形态 / 技术栈方案 / 技术选型依据 / 技术栈分层 / 区块清单」五行（简单页分层行标不适用）；`both` 时两份 Prompt 各自明细 / 反向 / 自检、用户设计风格原文作共享常量分别落进两形态未被改写；默认止于 Prompt、未假装渲染（§3.24）。
 10. **生成分支附加条件（仅在用户明确要求生成时检查；Prompt 交付不走本条）**：`generation.capability` 已按实际工具能力记录，四步全支持则 `stages[]` 含 `color_block` / `clay_model` / `line_art` / `final` 四项且逐项 `passed: true`，成图与前三阶段颜色 / 形体 / 细节一致；部分支持则 `degraded_stages` 非空且已说明、未声称全链路；完全不支持则无伪造中间图、已说明并按定稿 Prompt 出图。带水印工具 `generation.watermark.has_watermark: true` 且 `ratio_split: top3:bottom1`，底部 1/4 整段纯白、水印未压住主体、冲突文案已上移未删；无水印工具 `has_watermark: false` 且无人为留白。中间图只在 `output/stages/`，交付给用户的只有最终成图；阶段提示词未写入 `prompt.txt`、未展示。
